@@ -70,7 +70,7 @@ describe("research site metadata", () => {
         sourcePath:
           "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
         japanesePath:
-          "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja.md",
+          "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
       },
       {
         // A frame without a Japanese article is not copied.
@@ -83,7 +83,7 @@ describe("research site metadata", () => {
     expect(framePublishPlan(frames)).toEqual([
       {
         sourceSlug:
-          "research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja",
+          "llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
         destinationSlug:
           "history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
       },
@@ -109,7 +109,7 @@ describe("research site metadata", () => {
     expect(payload).toContain("Past-survey articles (1 Japanese)");
     expect(payload).toContain("Past-survey articles (2 English)");
     expect(payload).toContain(
-      "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja.md -> docs/llm-foundation-research/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
+      "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md -> docs/llm-foundation-research/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
     );
     expect(payload).toContain(
       "docs/research-reports/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison.md -> docs/en/llm-foundation-research/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison.md",
@@ -172,7 +172,7 @@ describe("research site metadata", () => {
       "docs/research-reports/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.data.json",
     );
     expect(historyPathFor(topic, "2026-07-09T10:05:17.123Z", "japanese")).toBe(
-      "docs/research-reports/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.ja.md",
+      "docs/llm-foundation/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.md",
     );
   });
 
@@ -184,12 +184,12 @@ describe("research site metadata", () => {
     expect(docsRewriteTarget("research-reports/llm-speed-comparison.md")).toBe(
       "en/llm-speed-comparison.md",
     );
-    expect(
-      docsRewriteTarget("research-reports/llm-speed-comparison.insights.ja.md"),
-    ).toBe("ja/llm-speed-comparison.md");
+    expect(docsRewriteTarget("llm-foundation/llm-speed-comparison.md")).toBe(
+      "ja/llm-speed-comparison.md",
+    );
     expect(
       docsRewriteTarget(
-        "research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja.md",
+        "llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
       ),
     ).toBe("ja/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md");
     expect(docsRewriteTarget("llm-foundation/index.md")).toBe("ja/index.md");
@@ -222,7 +222,7 @@ describe("research site metadata", () => {
     // counterpart, which is what the mirrored route requires.
     expect(
       localeRelativeRoute(
-        "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja.md",
+        "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
       ),
     ).toBe("./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison");
     expect(
@@ -238,14 +238,14 @@ describe("research site metadata", () => {
     for (const topic of researchSiteTopics) {
       expect(source).toContain(topic.source.text);
       expect(japanese).toContain(topic.japanese.text);
-      expect(japanese).toContain(topic.source.text);
     }
-    expect(source).toContain("[History](/en/history)");
-    expect(japanese).toContain("[History](/ja/history)");
-    // Each index points at its counterpart's locale root, so the two reading
-    // paths stay reachable from one another without the sidebar carrying both.
-    expect(source).toContain("](/ja/)");
-    expect(japanese).toContain("](/en/)");
+    // Each locale is its own plggpress build: links stay inside the locale and
+    // carry no `/en` or `/ja` prefix (the base adds it). The header's
+    // language switcher moves between the two.
+    expect(source).toContain("[History](/history)");
+    expect(japanese).toContain("[History](/history)");
+    expect(source).not.toContain("](/ja/");
+    expect(japanese).not.toContain("](/en/");
   });
 
   it("renders history indexes from dated report frames", () => {
@@ -273,28 +273,20 @@ describe("research site metadata", () => {
 
     expect(source).toContain(`# History`);
     expect(source).toContain(topic.source.text);
-    // Both indexes link a frame by its served route, so each index can point
-    // at the other locale's article across the `/en` — `/ja` prefixes.
+    // Each index links only its own locale's artifacts.
     expect(source).toContain(
-      "[English](/en/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
+      "[Report](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
     );
     expect(source).toContain(
-      "[Japanese](/ja/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
+      "[data.json](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.data.json)",
     );
-    expect(source).toContain(
-      "[data.json](/en/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.data.json)",
-    );
+    expect(source).not.toContain("/ja/");
     expect(japanese).toContain(`# History`);
     expect(japanese).toContain(topic.japanese.text);
     expect(japanese).toContain(
-      "[English](/en/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
+      "[記事](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
     );
-    expect(japanese).toContain(
-      "[Japanese](/ja/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
-    );
-    expect(japanese).toContain(
-      "[data.json](/en/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.data.json)",
-    );
+    expect(japanese).not.toContain("/en/");
   });
 
   it("renders a qmu handoff payload with ordered destination slugs", () => {

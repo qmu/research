@@ -12,8 +12,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if ! git diff --quiet -- docs/research-reports; then
-  echo "check-fixture-drift: docs/research-reports has uncommitted changes; commit or stash them first" >&2
+if ! git diff --quiet -- docs/research-reports docs/llm-foundation; then
+  echo "check-fixture-drift: docs/research-reports or docs/llm-foundation has uncommitted changes; commit or stash them first" >&2
   exit 1
 fi
 
@@ -25,7 +25,7 @@ for topic in $topics; do
   (cd packages/tech && npm run --silent research -- "$topic" --fixture)
 done
 
-if ! git diff --exit-code -- docs/research-reports; then
+if ! git diff --exit-code -- docs/research-reports docs/llm-foundation; then
   echo "check-fixture-drift: keyless fixture regeneration drifted from the committed artifacts (diff above)." >&2
   echo "Regenerate and commit: for each changed topic, 'npm run research -- <topic> --fixture' in packages/tech." >&2
   exit 1

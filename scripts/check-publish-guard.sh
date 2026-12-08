@@ -23,9 +23,9 @@ export PUBLISH_LEDGER="$SCRATCH/publish-ledger.tsv"
 
 # Publish a real committed report, addressed by its docs-relative slug, so the
 # check exercises the actual resolution path rather than a stubbed one.
-SLUG="research-reports/token-metering-comparison.insights.ja"
+SLUG="llm-foundation/token-metering-comparison"
 SRC="$ROOT/docs/$SLUG.md"
-DEST="$DEST_DIR/token-metering-comparison.insights.ja.md"
+DEST="$DEST_DIR/token-metering-comparison.md"
 
 if [ ! -f "$SRC" ]; then
   echo "check-publish-guard: fixture source missing: docs/$SLUG.md" >&2
@@ -143,7 +143,7 @@ fi
 # ---------------------------------------------------------------------------
 rm -f "$PUBLISH_LEDGER"
 printf '%s' "$AUTHORED" > "$DEST"
-DEST_REL="docs/llm-foundation-research/token-metering-comparison.insights.ja.md"
+DEST_REL="docs/llm-foundation-research/token-metering-comparison.md"
 
 mark_downstream() {
   ( cd "$ROOT" && ./scripts/publish-research.sh mark-downstream "$DEST_REL" ) \

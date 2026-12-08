@@ -11,7 +11,7 @@ This reference survey records how the terms of use, official documentation, and 
 - This is **not legal advice**. It sets the documents' wording and the facts of official tooling side by side.
 - Points the documents do not state are labelled **not stated**; points public information cannot settle are labelled **needs verification**.
 
-This English page and the Japanese canonical article [エージェントCLIの相互呼び出しと利用規約](../llm-foundation/agent-cli-headless-terms) are both hand-authored.
+This English page and the Japanese canonical article (open it from the language switcher in the header) are both hand-authored.
 
 ## 1. Research Purpose
 

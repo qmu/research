@@ -26,7 +26,11 @@ const insightsPathFor = (spec: TopicSpec): string =>
   resolve(docsReportDir(), `${spec.artifactBase}.insights.md`);
 
 const translationPathFor = (spec: TopicSpec): string =>
-  resolve(docsReportDir(), `${spec.artifactBase}.insights.ja.md`);
+  resolve(
+    process.cwd(),
+    "../../docs/llm-foundation",
+    `${spec.artifactBase}.md`,
+  );
 
 /** Split a `---`-delimited YAML frontmatter block from the markdown body. A
  * document without frontmatter yields empty frontmatter and the whole text as

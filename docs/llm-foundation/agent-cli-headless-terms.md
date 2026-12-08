@@ -11,7 +11,7 @@ description: LLMs Research (Japanese) における参照調査。Google Antigrav
 - これは**法的判断ではない**。各社の文書の文言と公式提供物の事実を並べるだけである。
 - 文書に書かれていないことは **明記なし**、公開情報だけでは確定できないことは **要確認** と書く。
 
-この日本語ページと英語ページ [Agent CLI cross-invocation and terms](../research-reports/agent-cli-headless-terms) は、どちらも手書きで保守する。
+この日本語ページと英語ページ（ヘッダーの言語切り替えで開く） は、どちらも手書きで保守する。
 
 ## 1. 調査の目的
 

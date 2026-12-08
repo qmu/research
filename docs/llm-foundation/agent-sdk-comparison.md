@@ -7,7 +7,7 @@ description: LLMs Research (Japanese) におけるAgent SDKの比較。OpenAI Ag
 
 Agent SDKの比較は、LLMアプリケーションを実装するエンジニアが、agent framework / agent runtime を選ぶための検証区分である。初回版は公開ドキュメントに基づく **設計比較** であり、実測ベンチマークではない。live API、paid API、vendor-hosted agent実行は行っておらず、性能、費用、信頼性、開発速度を測った数値は公開しない。測っていない項目は **未測定** と書き、公開情報だけでは断定しにくい項目は **要確認** と書く。
 
-この日本語ページと英語ページ [Agent SDK comparison](../research-reports/agent-sdk-comparison) は、どちらも手書きで併せて保守する。片方が機械翻訳なのではなく、LLMパイプラインが再生成することもない。
+この日本語ページと英語ページ（ヘッダーの言語切り替えで開く） は、どちらも手書きで併せて保守する。片方が機械翻訳なのではなく、LLMパイプラインが再生成することもない。
 
 ## 1. 調査の目的
 

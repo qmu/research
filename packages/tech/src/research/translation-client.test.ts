@@ -20,7 +20,7 @@ describe("selectTranslationClient", () => {
     withoutKey();
     expect(() =>
       selectTranslationClient({
-        target: "docs/research-reports/foundation-models.insights.ja.md",
+        target: "docs/llm-foundation/foundation-models.md",
         allowFixture: false,
       }),
     ).toThrowError(/ANTHROPIC_API_KEY is not set/);
@@ -31,7 +31,7 @@ describe("selectTranslationClient", () => {
     let message = "";
     try {
       selectTranslationClient({
-        target: "docs/research-reports/foundation-models.insights.ja.md",
+        target: "docs/llm-foundation/foundation-models.md",
         allowFixture: false,
       });
     } catch (error: unknown) {
@@ -40,9 +40,7 @@ describe("selectTranslationClient", () => {
     // The refusal has to be actionable on its own: which variable, which page,
     // and the two ways forward.
     expect(message).toContain(TRANSLATION_KEY_ENV);
-    expect(message).toContain(
-      "docs/research-reports/foundation-models.insights.ja.md",
-    );
+    expect(message).toContain("docs/llm-foundation/foundation-models.md");
     expect(message).toContain("--estimate");
     expect(message).toContain("--fixture");
   });

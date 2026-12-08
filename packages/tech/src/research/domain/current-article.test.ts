@@ -38,7 +38,7 @@ const frames: ReadonlyArray<ResearchHistoryFrame> = [
     sourcePath:
       "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
     japanesePath:
-      "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.ja.md",
+      "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
     dataPath:
       "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.data.json",
   },

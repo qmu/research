@@ -7,7 +7,7 @@ description: The Agent SDK comparison in LLMs Research. A design comparison of O
 
 The Agent SDK comparison is the research topic that helps engineers implementing LLM applications choose an agent framework / agent runtime. This first edition is a **design comparison** based on public documentation, not a measured benchmark: no live API, paid API, or vendor-hosted agent execution was performed, and no number for performance, cost, reliability, or development speed is published. Cells that were not measured are labelled **not measured** (未測定); cells public information alone cannot settle are labelled **needs verification** (要確認).
 
-This English page and the Japanese canonical article [Agent SDKの比較](../llm-foundation/agent-sdk-comparison) are both hand-authored and maintained together — neither is a machine translation, and no LLM pipeline stage regenerates them.
+This English page and the Japanese canonical article (open it from the language switcher in the header) are both hand-authored and maintained together — neither is a machine translation, and no LLM pipeline stage regenerates them.
 
 ## 1. Research Purpose
 

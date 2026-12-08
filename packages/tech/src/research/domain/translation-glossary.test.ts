@@ -11,7 +11,7 @@ import { buildTranslationPrompt } from "./translate";
 
 const page = (name: string): string =>
   readFileSync(
-    resolve(process.cwd(), `../../docs/research-reports/${name}`),
+    resolve(process.cwd(), `../../docs/llm-foundation/${name}`),
     "utf8",
   );
 
@@ -136,18 +136,14 @@ describe("drift detection", () => {
  */
 describe("the committed known-bad pages", () => {
   it("fires on the accuracy page's verdict-label and mixed drift", () => {
-    const drift = findGlossaryDrift(
-      page("llm-accuracy-comparison.insights.ja.md"),
-    );
+    const drift = findGlossaryDrift(page("llm-accuracy-comparison.md"));
     const ids = drift.map((entry) => entry.id);
     expect(ids).toContain("overall-verdict-label");
     expect(ids).toContain("verdict-mixed");
   });
 
   it("fires on the speed page's indistinguishable drift", () => {
-    const drift = findGlossaryDrift(
-      page("llm-speed-comparison.insights.ja.md"),
-    );
+    const drift = findGlossaryDrift(page("llm-speed-comparison.md"));
     expect(drift.map((entry) => entry.id)).toContain(
       "verdict-indistinguishable",
     );

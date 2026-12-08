@@ -1,4 +1,4 @@
-// Cloudflare Worker that serves the built VitePress preview site.
+// Cloudflare Worker that serves the built research preview site.
 //
 // This is a hosted PREVIEW surface, not a publishing surface: the published
 // articles still travel to qmu-co-jp as Markdown (docs/adr/0003-*). See the
@@ -21,8 +21,8 @@
   // an address nothing documents and the robots rules below do not cover.
   "workers_dev": false,
   "assets": {
-    // Written by `npm run build` (vitepress build); untracked, see .gitignore.
-    "directory": ".vitepress/dist",
+    // Written by `npm run build` (plggpress, build.mjs); untracked, see .gitignore.
+    "directory": "dist",
     // The site sets `cleanUrls: true`, so pages are linked without `.html`
     // while the build emits `<page>.html`. The assets runtime resolves that
     // itself — VitePress's own `preview` server is not proof of this, so the
