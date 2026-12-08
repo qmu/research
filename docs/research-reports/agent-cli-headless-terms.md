@@ -170,5 +170,6 @@ Reading:
 
 - An end user calling their own unmodified, subscription-signed-in `claude -p` from another agent on their own machine reads as falling within the exception. An explicit permission naming this pattern is **not stated**.
 - A third party embedding it in a service and calling it with users' subscription credentials is prohibited.
-- Whether Anthropic ships an official plugin that calls Claude Code from other vendors' agents was not checked (needs verification).
+- No Anthropic-official plugin for calling Claude Code from another vendor's agent (Codex, Antigravity, Gemini CLI, and others) was found. The [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) README says "This repository only hosts Anthropic's own plugins", and its external plugins are channels (Discord, Telegram, and others). Only 10 of the 120 public repositories under github.com/anthropics were checked.
+- The closest official means is [`claude mcp serve`](https://code.claude.com/docs/en/mcp): "You can use Claude Code itself as an MCP server that other applications can connect to", but "This MCP server only exposes Claude Code's tools to your MCP client". It exposes the tools, not the whole agent. The documented client example is Claude Desktop only, and per-tool-call confirmation is left to the connecting client.
 - A change moving `claude -p` to a separate allowance from 2026-06-15 was announced in May 2026 and reportedly paused. Neither step is confirmed in the primary sources (needs verification).
