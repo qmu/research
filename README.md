@@ -6,8 +6,7 @@ This repository holds qmu's fundamental technical and industry research — LLM
 benchmarks, architectural studies (for example multi-tenant multi-database
 models), and market research. Each research topic ships as runnable code so a
 reader can clone this repository and reproduce the result for themselves. Result
-pages are written as Markdown, previewed locally, and published to the corporate
-site as foundational research.
+pages are written as Markdown and built into the research site with plggpress.
 
 ## Repository layout
 
@@ -16,7 +15,7 @@ The top level is divided by role:
 | Directory     | Role                                                                 |
 | ------------- | -------------------------------------------------------------------- |
 | `packages/`   | Research code. `packages/tech/` and `packages/industry/` are each a single npm project; individual researches live as subfolders inside. |
-| `scripts/`    | Repository-wide scripts (verb-named, e.g. `publish-research.sh`).    |
+| `scripts/`    | Repository-wide scripts (verb-named, e.g. `check-*.sh`).             |
 | `workloads/`  | Execution environment and infrastructure config (`workloads/docker/`). |
 | `databases/`  | Database schemas and migrations, one subdirectory per database.      |
 | `docs/`       | Documentation: the preview site, research reports, ADRs, the glossary, and the dependency-decision log. |
@@ -34,7 +33,6 @@ All common operations run through `make`. Run `make help` for the list.
 | `make lint`     | Lint and format-check every package.                          |
 | `make format`   | Apply formatting across every package.                        |
 | `make docs`     | Run the local research site (plggpress dev).                  |
-| `make publish`  | Copy finished research Markdown to the corporate site.        |
 
 Continuous integration invokes these same commands, so what runs in CI is what
 you can run locally.

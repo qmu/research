@@ -83,9 +83,3 @@ The local fixture path creates no external resources. Managed-backend real runs 
 The complete run record is committed as [`rag-benchmark.data.json`](./rag-benchmark.data.json). It contains the dataset rows, backend registry facts, query-level results, retrieval metrics, operational timings, provenance, and generated timestamp.
 
 Generated: 2026-01-01T00:00:00.000Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:02:46.726Z](./history/rag/2026-07-09T11-02-46-726Z/rag-benchmark)

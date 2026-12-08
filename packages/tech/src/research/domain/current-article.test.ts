@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  appendRelatedBlock,
-  buildRelatedBlock,
   buildTrendBlock,
   composeCurrentArticle,
   latestCompleteFrame,
@@ -94,13 +92,12 @@ describe("stripSurveyBlocks (frame snapshots are pure articles)", () => {
   // `](./history/...)` past-survey link. An archived FRAME snapshot must carry
   // NEITHER: that link doubles the /history/ segment (and self-references) from
   // inside a frame dir, so it is dead in the VitePress build.
-  const composed = appendRelatedBlock(
-    composeCurrentArticle(
-      article,
-      "**推移 / Trend across surveys**\n\nfirst-survey placeholder",
-    ),
-    buildRelatedBlock(frames, "ja"),
-  );
+  // Pages committed before the past-survey block was retired still carry it,
+  // so the strip keeps removing it.
+  const composed = `${composeCurrentArticle(
+    article,
+    "**推移 / Trend across surveys**\n\nfirst-survey placeholder",
+  )}\n**過去の調査 / Past surveys in this series**\n\n- [2026-06-01](./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison)\n`;
 
   it("removes both survey-series blocks and the ./history/ link", () => {
     expect(composed).toContain("**推移 / Trend across surveys**");
@@ -120,25 +117,6 @@ describe("stripSurveyBlocks (frame snapshots are pure articles)", () => {
     const pure = stripSurveyBlocks(composed);
     expect(pure).toBe(article.replace(/\n+$/, "\n"));
     expect(stripSurveyBlocks(pure)).toBe(pure);
-  });
-});
-
-describe("appendRelatedBlock (past surveys after §7)", () => {
-  it("appends the block at the end and no-ops on empty", () => {
-    const out = appendRelatedBlock(article, "**過去の調査 / Past**\n\n- a");
-    expect(out.indexOf("**過去の調査 / Past**")).toBeGreaterThan(
-      out.indexOf("## 7. Verification Data"),
-    );
-    expect(appendRelatedBlock(article, "")).toBe(article);
-  });
-
-  it("is idempotent: an article with a past-surveys block is unchanged", () => {
-    const relatedBlock = buildRelatedBlock(frames, "en");
-    const once = appendRelatedBlock(article, relatedBlock);
-    expect(appendRelatedBlock(once, relatedBlock)).toBe(once);
-    expect(appendRelatedBlock(once, buildRelatedBlock(frames, "ja"))).toBe(
-      once,
-    );
   });
 });
 
@@ -174,34 +152,6 @@ describe("latestCompleteFrame", () => {
         complete("2026-07-01T00:00:00.000Z"),
       ])?.generatedAt,
     ).toBe("2026-07-12T00:00:00.000Z");
-  });
-});
-
-describe("buildRelatedBlock (language-matched single links)", () => {
-  it("links the English frame on the English page, newest-first", () => {
-    const block = buildRelatedBlock(frames, "en");
-    const julyAt = block.indexOf("2026-07-01");
-    const juneAt = block.indexOf("2026-06-01");
-    expect(julyAt).toBeGreaterThan(-1);
-    expect(julyAt).toBeLessThan(juneAt); // newest first
-    expect(block).toContain(
-      "(./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison)",
-    );
-    expect(block).not.toContain(".ja)");
-  });
-
-  it("links the Japanese frame on the Japanese page and skips frames without one", () => {
-    const block = buildRelatedBlock(frames, "ja");
-    // Only the 2026-06-01 frame has a japanesePath in the fixture.
-    expect(block).toContain(
-      "(./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison)",
-    );
-    expect(block).not.toContain("2026-07-01"); // no JP frame → not listed
-  });
-
-  it("returns empty string when there are no past surveys", () => {
-    expect(buildRelatedBlock([], "en")).toBe("");
-    expect(buildRelatedBlock([], "ja")).toBe("");
   });
 });
 

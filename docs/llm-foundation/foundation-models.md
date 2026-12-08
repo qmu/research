@@ -88,10 +88,3 @@ npm run research -- foundation-models --fixture
 ```
 
 この経路はキー不要かつコストゼロです。コミットされたモデルレジストリを読み込むのみで、プロバイダのAPIは呼び出さないため、誰でもこのページを再現できます。
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:54:54.587Z](./history/foundation-models/2026-07-09T11-54-54-587Z/foundation-models)
-- [2026-07-09T11:02:05.370Z](./history/foundation-models/2026-07-09T11-02-05-370Z/foundation-models)

@@ -123,9 +123,3 @@ The OCR fixture and real paths create no external cloud resources. They render l
 | synthetic-invoice-001 | rendered during fixture run |
 
 Generated: 2026-01-01T00:00:00.000Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:03:48.277Z](./history/ocr/2026-07-09T11-03-48-277Z/ocr-comparison)

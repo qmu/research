@@ -116,9 +116,3 @@ npm run research -- trend-recency --real
 完全な実行記録は [`trend-recency-comparison.data.json`](./trend-recency-comparison.data.json) としてコミットされています。各呼び出しの質問、回答、引用、レイテンシ、出力トークン数、およびすべてのスコアが含まれます。
 
 生成日時: 2026-07-17T01:34:36.857Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-17T01:34:36.857Z](./history/trend-recency/2026-07-17T01-34-36-857Z/trend-recency-comparison)

@@ -1,14 +1,6 @@
 export const EN_RESEARCH_TITLE = "LLMs Research";
 export const JA_RESEARCH_TITLE = "LLM基礎検証";
 
-/**
- * The qmu-co-jp sidebar group the published articles live under. qmu-co-jp
- * groups follow the 「<テーマ>について」 convention, so the group label is the
- * Japanese surface title plus について. Carried in the publish ticket payload
- * so the qmu-co-jp drive applies it instead of inventing its own label.
- */
-export const QMU_RESEARCH_GROUP_LABEL = `${JA_RESEARCH_TITLE}について`;
-
 export type ResearchPage = Readonly<{
   text: string;
   link: string;
@@ -63,7 +55,6 @@ export type ResearchSiteTopic = Readonly<{
   source: ResearchTopicPage;
   japanese: ResearchTopicPage;
   dataPath?: string;
-  qmuSlug: string;
   design: ResearchDesign;
   /**
    * "snapshot": the sidebar page (source/japanese docsPath) is the compact
@@ -123,15 +114,6 @@ export const docsRoute = (docsPath: string): string => {
   return `/${stripMarkdown(target.replace(/(^|\/)index\.md$/, "$1"))}`;
 };
 
-/**
- * The same route as `docsRoute`, but relative to its own locale root, for
- * links written INSIDE an article. The articles are copied verbatim to
- * qmu-co-jp, where the language sections sit at different paths, so an
- * article's own links must not carry this site's `/en` or `/ja` prefix.
- */
-export const localeRelativeRoute = (docsPath: string): string =>
-  `./${docsRoute(docsPath).replace(/^\/(?:en|ja)\//, "")}`;
-
 export const overview = {
   source: {
     text: "Overview",
@@ -140,17 +122,6 @@ export const overview = {
   japanese: {
     text: "はじめに",
     link: docsRoute("docs/llm-foundation/index.md"),
-  },
-} satisfies Readonly<{ source: ResearchPage; japanese: ResearchPage }>;
-
-export const historyOverview = {
-  source: {
-    text: "History",
-    link: docsRoute("docs/research-reports/history.md"),
-  },
-  japanese: {
-    text: "History",
-    link: docsRoute("docs/llm-foundation/history.md"),
   },
 } satisfies Readonly<{ source: ResearchPage; japanese: ResearchPage }>;
 
@@ -172,7 +143,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "対象モデルのプロバイダー、tier、価格、effort、API サーフェスの参照カタログ。",
     },
     dataPath: "docs/research-reports/foundation-models.data.json",
-    qmuSlug: "foundation-models",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a provider model release",
@@ -208,7 +178,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary: "持続スループット、time-to-first-token、総レイテンシの比較。",
     },
     dataPath: "docs/research-reports/llm-speed-comparison.data.json",
-    qmuSlug: "llm-speed-comparison",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a major model release",
@@ -254,7 +223,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary: "JSON スキーマ制約、長さ指示追従、情報精度の比較。",
     },
     dataPath: "docs/research-reports/llm-accuracy-comparison.data.json",
-    qmuSlug: "llm-accuracy-comparison",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a major model release",
@@ -308,7 +276,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary: "公開ステータスページ由来のインシデント履歴と 30/90 日の傾向。",
     },
     dataPath: "docs/research-reports/llm-availability.data.json",
-    qmuSlug: "llm-availability",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a provider incident",
@@ -347,7 +314,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "トークナイザライブラリに依存しない入力トークンの自前カウント（語彙公開系は自前BPE、非公開系は較正付き推定）を、日英・コードの固定サンプルで API 実測値と照合する。",
     },
     dataPath: "docs/research-reports/token-metering-comparison.data.json",
-    qmuSlug: "token-metering",
     design: {
       cadence: "quarterly (first validation trial on approval)",
       offCadenceTrigger:
@@ -398,7 +364,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "検索品質、取り込み時間、クエリレイテンシ、コスト、運用制約の比較。",
     },
     dataPath: "docs/research-reports/rag-benchmark.data.json",
-    qmuSlug: "rag-benchmark",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a new vector-store backend or embedding model",
@@ -444,7 +409,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary: "視覚対応モデルの文字起こしと構造化抽出の比較。",
     },
     dataPath: "docs/research-reports/ocr-comparison.data.json",
-    qmuSlug: "ocr-comparison",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a vision-capable model release",
@@ -490,7 +454,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "生成レイテンシ、画像単価、機械検証可能なプロンプト追従、正確なテキスト描画の比較。",
     },
     dataPath: "docs/research-reports/image-generation-comparison.data.json",
-    qmuSlug: "image-generation",
     design: {
       cadence: "monthly",
       offCadenceTrigger:
@@ -547,7 +510,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "フロンティアLLMによるSVG生成の描画妥当性、プロンプト忠実度（ラスタライズ＋固定ビジョン判定）、パス複雑度、SMIL/CSSアニメーションの有無、生成レイテンシ、トークンコストの比較。",
     },
     dataPath: "docs/research-reports/svg-generation-comparison.data.json",
-    qmuSlug: "svg-generation",
     design: {
       cadence: "monthly",
       offCadenceTrigger: "a frontier text-model release at a covered provider",
@@ -613,7 +575,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "音声合成の明瞭度とレイテンシ、音声認識の単語精度とレイテンシ、単価、リアルタイム音声対話の対応状況の比較。",
     },
     dataPath: "docs/research-reports/speech-comparison.data.json",
-    qmuSlug: "speech-comparison",
     design: {
       cadence: "monthly",
       offCadenceTrigger:
@@ -684,7 +645,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary:
         "公開ドキュメントに基づく agent framework / runtime の設計比較。設計比較 / 未測定 / 要確認 の provenance を各セルに明記する。",
     },
-    qmuSlug: "agent-sdk-comparison",
     design: {
       cadence: "quarterly",
       offCadenceTrigger:
@@ -730,7 +690,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
       summary:
         "Antigravity CLI・Codex CLI・Claude Code を他社エージェントからヘッドレスで呼ぶことの、各社の規約・公式提供物での扱いを一次情報で整理する。法的判断ではない。",
     },
-    qmuSlug: "agent-cli-headless-terms",
     design: {
       cadence: "quarterly",
       offCadenceTrigger:
@@ -774,7 +733,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "API ネイティブなコンピュータ操作エージェントの、固定 Playwright ハーネス上での固定ブラウザタスク群に対するタスク成功率・手数・レイテンシ・実時間・タスク単価の比較。",
     },
     dataPath: "docs/research-reports/computer-use-comparison.data.json",
-    qmuSlug: "computer-use",
     design: {
       cadence: "quarterly",
       offCadenceTrigger:
@@ -837,7 +795,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "エージェントが untrusted コードを実行するサンドボックス／microVM 基盤の分離モデル、公表価格、機能エンベロープ、実測コールドスタートと固定タスクコストの比較。",
     },
     dataPath: "docs/research-reports/agent-vm-comparison.data.json",
-    qmuSlug: "agent-vm-comparison",
     design: {
       cadence: "quarterly (first two validation trials monthly)",
       offCadenceTrigger:
@@ -916,7 +873,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "自律型ディープリサーチAPIの回答品質（ルーブリック）、引用妥当性、ソース多様性、レイテンシ、クエリ単価を、透明な Anthropic 自前実装ベースラインと比較。",
     },
     dataPath: "docs/research-reports/deep-research-comparison.data.json",
-    qmuSlug: "deep-research-apis",
     design: {
       cadence: "monthly",
       offCadenceTrigger:
@@ -971,7 +927,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
         "検索拡張システムがどれだけ最新の出来事を正しく追えているかを、非グラウンディングの対照と対で測る比較。直近の出来事プローブに対する再現正答率、引用の妥当性・鮮度、応答レイテンシ、検索課金コストを扱う。",
     },
     dataPath: "docs/research-reports/trend-recency-comparison.data.json",
-    qmuSlug: "trend-recency-comparison",
     design: {
       cadence: "monthly",
       offCadenceTrigger:
@@ -1018,14 +973,6 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
     },
   },
 ];
-
-/**
- * Slugs that were once published to qmu-co-jp but have since been retired from
- * the published set. The publish ticket instructs qmu-co-jp to DELETE these
- * copies (Japanese and English), so an unpublish here propagates instead of
- * leaving a stale page on the corporate site.
- */
-export const retiredQmuSlugs: ReadonlyArray<string> = ["llm-benchmark"];
 
 /**
  * The pages a dated trial frame is copied from. For a snapshot topic the full
@@ -1092,7 +1039,6 @@ export const sourceResearchItems = (): ReadonlyArray<ResearchPage> => [
     text: topic.source.text,
     link: docsRoute(topic.source.docsPath),
   })),
-  historyOverview.source,
 ];
 
 export const japaneseResearchItems = (): ReadonlyArray<ResearchPage> => [
@@ -1101,68 +1047,7 @@ export const japaneseResearchItems = (): ReadonlyArray<ResearchPage> => [
     text: topic.japanese.text,
     link: docsRoute(topic.japanese.docsPath),
   })),
-  historyOverview.japanese,
 ];
-
-export const publishSlugs = (): ReadonlyArray<string> =>
-  publishedResearchTopics.map((topic) =>
-    stripMarkdown(topic.japanese.docsPath).replace(/^docs\//, ""),
-  );
-
-export type PublishPlanEntry = Readonly<{
-  sourceSlug: string;
-  destinationSlug: string;
-}>;
-
-export const publishPlan = (): ReadonlyArray<PublishPlanEntry> =>
-  publishedResearchTopics.map((topic) => ({
-    sourceSlug: stripMarkdown(topic.japanese.docsPath).replace(/^docs\//, ""),
-    destinationSlug: topic.qmuSlug,
-  }));
-
-/**
- * D1 (owner, 2026-07-13): every dated survey is published to qmu-co-jp, so a
- * current article's 過去の調査 links resolve there. Each frame's Japanese
- * article is copied under a MIRRORED path (`history/<topic>/<ts>/<base>.ja`) —
- * the same relative path the current page links — so the links work unchanged
- * once qmu-co-jp holds the frames beside the topic pages. Pure: the caller
- * supplies the frames it read from disk.
- */
-export const framePublishPlan = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): ReadonlyArray<PublishPlanEntry> =>
-  frames
-    .filter((frame) => frame.japanesePath !== undefined)
-    .map((frame) => {
-      const japanesePath = frame.japanesePath as string;
-      return {
-        // Source: docs-relative, no `docs/` prefix, no `.md` (the publish
-        // script's slug form) — e.g. research-reports/history/speed/<ts>/llm-speed-comparison.ja
-        sourceSlug: stripMarkdown(japanesePath).replace(/^docs\//, ""),
-        // Destination mirrors the in-article link target under the topic
-        // pages, which is the frame's locale-relative route — so it carries no
-        // `.ja` suffix, exactly like the `/ja/` route this site serves.
-        destinationSlug: localeRelativeRoute(japanesePath).slice(2),
-      };
-    });
-
-/**
- * The English counterpart of `framePublishPlan`: each dated English survey,
- * mirrored under the qmu-co-jp English section so the English current pages'
- * past-survey links resolve there too.
- */
-export const englishFramePublishPlan = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): ReadonlyArray<PublishPlanEntry> =>
-  frames
-    .filter((frame) => frame.sourcePath !== undefined)
-    .map((frame) => {
-      const sourcePath = frame.sourcePath as string;
-      return {
-        sourceSlug: stripMarkdown(sourcePath).replace(/^docs\//, ""),
-        destinationSlug: localeRelativeRoute(sourcePath).slice(2),
-      };
-    });
 
 export const historyStamp = (generatedAt: string): string =>
   generatedAt.replace(/[:.]/g, "-");
@@ -1199,43 +1084,6 @@ export type ResearchHistoryFrame = Readonly<{
  * on the current published page composed from it. */
 export const IMAGE_ASSET_DIR_NAME = "images";
 
-export type ImageAssetCopy = Readonly<{
-  sourceDir: string;
-  japaneseDestDir: string;
-  englishDestDir: string;
-}>;
-
-/**
- * The image-asset directories the publish flow must carry to qmu-co-jp so the
- * inline pictures resolve there: the current pages' shared `images/` dir (when
- * any frame ships images) plus every dated frame's own `images/` dir, mirrored
- * under both the Japanese and English qmu-co-jp sections exactly like the
- * frame Markdown. Pure: the caller supplies the frames it read from disk, so an
- * all-text history yields an empty plan.
- */
-export const imageAssetPublishPlan = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): ReadonlyArray<ImageAssetCopy> => {
-  const copies: ImageAssetCopy[] = [];
-  if (frames.some((frame) => frame.imagesDir !== undefined)) {
-    copies.push({
-      sourceDir: `docs/research-reports/${IMAGE_ASSET_DIR_NAME}`,
-      japaneseDestDir: `docs/llm-foundation-research/${IMAGE_ASSET_DIR_NAME}`,
-      englishDestDir: `docs/en/llm-foundation-research/${IMAGE_ASSET_DIR_NAME}`,
-    });
-  }
-  for (const frame of frames) {
-    if (frame.imagesDir === undefined) continue;
-    const mirror = frame.imagesDir.replace(/^docs\/research-reports\//, "");
-    copies.push({
-      sourceDir: frame.imagesDir,
-      japaneseDestDir: `docs/llm-foundation-research/${mirror}`,
-      englishDestDir: `docs/en/llm-foundation-research/${mirror}`,
-    });
-  }
-  return copies;
-};
-
 /**
  * A page's link from another page of the SAME locale: its route without the
  * `/en` or `/ja` prefix, which plggpress adds back from the locale's base.
@@ -1244,61 +1092,6 @@ export const imageAssetPublishPlan = (
  */
 export const pageLink = (docsPath: string): string =>
   docsRoute(docsPath).replace(/^\/(?:en|ja)(?=\/|$)/, "") || "/";
-
-const sortHistoryFrames = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): ReadonlyArray<ResearchHistoryFrame> =>
-  [...frames].sort((left, right) =>
-    right.generatedAt.localeCompare(left.generatedAt),
-  );
-
-const renderHistoryFrame = (
-  frame: ResearchHistoryFrame,
-  locale: SiteLocale,
-): string => {
-  const links = (
-    locale === "en"
-      ? [
-          frame.sourcePath === undefined
-            ? undefined
-            : `[Report](${pageLink(frame.sourcePath)})`,
-          frame.dataPath === undefined
-            ? undefined
-            : `[data.json](${pageLink(frame.dataPath)})`,
-        ]
-      : [
-          frame.japanesePath === undefined
-            ? undefined
-            : `[記事](${pageLink(frame.japanesePath)})`,
-        ]
-  ).filter((link): link is string => link !== undefined);
-  if (links.length === 0) return `- ${frame.generatedAt}`;
-
-  return `- ${frame.generatedAt}: ${links.join(" · ")}`;
-};
-
-const renderHistorySections = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-  locale: SiteLocale,
-  titleFor: (topic: ResearchSiteTopic) => string,
-  emptyText: string,
-): string =>
-  publishedResearchTopics
-    .map((topic) => {
-      const topicFrames = sortHistoryFrames(
-        frames.filter((frame) => frame.topicId === topic.id),
-      );
-      const body =
-        topicFrames.length === 0
-          ? emptyText
-          : topicFrames
-              .map((frame) => renderHistoryFrame(frame, locale))
-              .join("\n");
-      return `### ${titleFor(topic)}
-
-${body}`;
-    })
-    .join("\n\n");
 
 export const renderSourceIndex = (): string => `---
 title: ${EN_RESEARCH_TITLE}
@@ -1315,9 +1108,6 @@ These are organized by research topic. Current reports and data artifacts are
 the reproducible source for each topic; keyless fixture outputs remain available
 as self-tests but do not replace owner-triggered real measurements on the public
 reading path.
-
-Past generated frames are listed in
-[History](${pageLink("docs/research-reports/history.md")}).
 
 **Topics**
 
@@ -1336,32 +1126,6 @@ the study's command as listed on its page. To add a study, see the
 \`TEMPLATE.md\` in the relevant package under \`packages/\`.
 `;
 
-export const renderSourceHistoryIndex = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): string => `---
-title: ${EN_RESEARCH_TITLE} History
-description: Dated English, Japanese, and data frames for shipped research reports.
----
-
-# History
-
-This page lists dated report frames committed under
-\`docs/research-reports/history/\`. Each frame keeps the English source report,
-Japanese translation, and \`data.json\` artifact when available.
-
-The topic order matches
-[${EN_RESEARCH_TITLE}](${pageLink("docs/research-reports/index.md")}).
-
-## Frames
-
-${renderHistorySections(
-  frames,
-  "en",
-  (topic) => topic.source.text,
-  "No dated frames have been archived yet.",
-)}
-`;
-
 export const renderJapaneseIndex = (): string => `---
 title: ${JA_RESEARCH_TITLE}
 description: LLMs Research と同じ構成で、日本語の生成・翻訳済み記事を並べる。
@@ -1373,8 +1137,6 @@ description: LLMs Research と同じ構成で、日本語の生成・翻訳済�
 日本語の生成・翻訳済み記事を並べる。英語レポート、\`data.json\`、history は
 再現可能なソースとして英語側に残し、日本語側は同じトピックを日本語で読む入口にする。
 ヘッダーの言語切り替えで、同じ記事の英語版・日本語版を行き来できる。
-
-過去の生成フレームは [History](${pageLink("docs/llm-foundation/history.md")}) に残す。
 
 ## トピック
 
@@ -1396,104 +1158,3 @@ artifact、source commit、translation model、generated timestamp を保持す�
 全文レポートの直接翻訳と日付別履歴は、report-history pipeline が同じ topic metadata
 から生成する。
 `;
-
-export const renderJapaneseHistoryIndex = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-): string => `---
-title: ${JA_RESEARCH_TITLE} History
-description: 生成日ごとの英語ソース、日本語翻訳、data.json の履歴。
----
-
-# History
-
-このページは、\`docs/research-reports/history/\` にコミットされた日付別の
-調査フレームを一覧する。各フレームには、利用できる場合に英語ソース、
-日本語翻訳、\`data.json\` を残す。
-
-トピック順は
-[${JA_RESEARCH_TITLE}](${pageLink("docs/llm-foundation/index.md")}) に合わせる。
-
-## フレーム
-
-${renderHistorySections(
-  frames,
-  "ja",
-  (topic) => topic.japanese.text,
-  "まだ日付別フレームは保存されていない。",
-)}
-`;
-
-export const renderQmuTicketPayload = (
-  frames: ReadonlyArray<ResearchHistoryFrame> = [],
-): string => {
-  const framePlan = framePublishPlan(frames);
-  const englishFramePlan = englishFramePublishPlan(frames);
-  const imageAssets = imageAssetPublishPlan(frames);
-  return [
-    "# Reflect LLMs Research reports",
-    "",
-    `Sidebar group label: the qmu-co-jp navigation group holding these articles must read 「${QMU_RESEARCH_GROUP_LABEL}」 (the <テーマ>について convention).`,
-    "",
-    "Copy the following English and Japanese report files in order, preserving this order in the qmu-co-jp navigation and indexes. Each article's sidebar label and page title must both use the title given here (it equals the source page's frontmatter title):",
-    "",
-    "English reports:",
-    "",
-    ...publishedResearchTopics.map(
-      (topic, index) =>
-        `${index + 1}. ${topic.source.docsPath} -> docs/en/llm-foundation-research/${topic.qmuSlug}.md (title: ${topic.source.text})`,
-    ),
-    "",
-    "Japanese reports:",
-    "",
-    ...publishedResearchTopics.map(
-      (topic, index) =>
-        `${index + 1}. ${topic.japanese.docsPath} -> docs/llm-foundation-research/${topic.qmuSlug}.md (title: ${topic.japanese.text})`,
-    ),
-    "",
-    ...(retiredQmuSlugs.length === 0
-      ? []
-      : [
-          "Delete the following retired copies (both languages) and remove them from navigation and indexes:",
-          "",
-          ...retiredQmuSlugs.flatMap((slug) => [
-            `- docs/llm-foundation-research/${slug}.md`,
-            `- docs/en/llm-foundation-research/${slug}.md`,
-          ]),
-          "",
-        ]),
-    ...(framePlan.length === 0
-      ? []
-      : [
-          `Past-survey articles (${framePlan.length} Japanese): copy each dated Japanese survey under the mirrored path below, so the 過去の調査 links in the Japanese current pages resolve on qmu-co-jp. These are the earlier runs of each topic, kept as their own articles. The destination names no longer carry the \`.ja\` suffix — delete any earlier \`history/**/*.ja.md\` copies left from the previous naming:`,
-          "",
-          ...framePlan.map(
-            (entry) =>
-              `- docs/${entry.sourceSlug}.md -> docs/llm-foundation-research/${entry.destinationSlug}.md`,
-          ),
-          "",
-        ]),
-    ...(englishFramePlan.length === 0
-      ? []
-      : [
-          `Past-survey articles (${englishFramePlan.length} English): copy each dated English survey under the mirrored path below, so the past-survey links in the English current pages resolve in the English section:`,
-          "",
-          ...englishFramePlan.map(
-            (entry) =>
-              `- docs/${entry.sourceSlug}.md -> docs/en/llm-foundation-research/${entry.destinationSlug}.md`,
-          ),
-          "",
-        ]),
-    ...(imageAssets.length === 0
-      ? []
-      : [
-          `Image assets (${imageAssets.length} director${imageAssets.length === 1 ? "y" : "ies"}): copy each directory below WHOLE (all files) so the inline pictures embedded by the reports resolve. The reports reference images by the relative path \`${IMAGE_ASSET_DIR_NAME}/<file>\`, so each language section needs its own copy:`,
-          "",
-          ...imageAssets.flatMap((copy) => [
-            `- ${copy.sourceDir}/ -> ${copy.japaneseDestDir}/`,
-            `- ${copy.sourceDir}/ -> ${copy.englishDestDir}/`,
-          ]),
-          "",
-        ]),
-    "Update both qmu-co-jp index/table-of-contents entries from the same order.",
-  ].join("\n");
-};

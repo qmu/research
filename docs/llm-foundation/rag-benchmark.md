@@ -89,9 +89,3 @@ npm run rag:estimate
 完全な実行記録は [`rag-benchmark.data.json`](./rag-benchmark.data.json) としてコミットされている。データセットの各行、バックエンドレジストリの事実情報、クエリ単位の結果、検索メトリクス、運用上のタイミング、来歴、生成タイムスタンプが含まれている。
 
 生成日時: 2026-01-01T00:00:00.000Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:02:46.726Z](./history/rag/2026-07-09T11-02-46-726Z/rag-benchmark)

@@ -105,9 +105,3 @@ No external resources are created. The browser session is ephemeral and screensh
 The complete run record is committed as [`computer-use-comparison.data.json`](./computer-use-comparison.data.json): per-attempt trajectories, per-action latencies, token counts, and scores.
 
 Generated: 2026-07-18T15:08:10.261Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-18T15:08:10.261Z](./history/computer-use/2026-07-18T15-08-10-261Z/computer-use-comparison)

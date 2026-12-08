@@ -110,9 +110,3 @@ No persistent provider resources are created. Answers and citations are scored i
 The complete run record is committed as [`trend-recency-comparison.data.json`](./trend-recency-comparison.data.json): per-call questions, answers, citations, latencies, output-token counts, and every score.
 
 Generated: 2026-07-17T01:34:36.857Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-17T01:34:36.857Z](./history/trend-recency/2026-07-17T01-34-36-857Z/trend-recency-comparison)

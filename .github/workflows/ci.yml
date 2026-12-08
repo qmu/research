@@ -47,10 +47,6 @@ jobs:
       - name: Lint
         run: make lint
 
-      # The exporter shares its destination directory with hand-authored prose on
-      # qmu-co-jp, so a re-run must never silently replace it.
-      - name: Publish ownership guard
-        run: make publish-guard
 
       # Byte-stability of the keyless fixture path is the pipeline mission's
       # load-bearing constraint: regenerating every topic's fixture must

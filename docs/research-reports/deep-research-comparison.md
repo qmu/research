@@ -102,9 +102,3 @@ No external resources are created. Reports are held in memory for judging and di
 The complete run record is committed as [`deep-research-comparison.data.json`](./deep-research-comparison.data.json): per-call latencies, costs, citation domains, judge answers, and scores.
 
 Generated: 2026-07-19T02:12:52.868Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-19T02:12:52.868Z](./history/deep-research/2026-07-19T02-12-52-868Z/deep-research-comparison)

@@ -6,9 +6,9 @@ Guidance for AI agents and developers working in this repository.
 
 Public, reproducible foundational research for qmu.co.jp. Research topics ship as
 runnable code under `packages/`; result pages are Markdown under
-`docs/research-reports/` (English) and `docs/llm-foundation/` (Japanese), previewed
-with plggpress and published to the corporate
-site (`../qmu-co-jp`) as a one-directional Markdown copy.
+`docs/research-reports/` (English) and `docs/llm-foundation/` (Japanese), built
+into the research site with plggpress. Nothing is copied to the corporate site
+(`qmu-co-jp`) any more: the export was retired on 2026-12-08.
 
 ## Conventions
 
@@ -33,7 +33,7 @@ site (`../qmu-co-jp`) as a one-directional Markdown copy.
 ## Commands
 
 Run `make help`. Common: `make install`, `make build`, `make test`, `make lint`,
-`make docs`, `make publish`.
+`make docs`.
 
 ## Orchestration (control-master operation)
 
@@ -121,7 +121,7 @@ edit files itself.
 
 ## Deploy
 
-This repository has four delivery surfaces:
+This repository has three delivery surfaces:
 
 1. **Preview site** — the site is built by **plggpress**, the same generator as
    the other qmu documentation sites (plgg, qmu.co.jp). `docs/site.config.ts`
@@ -129,13 +129,14 @@ This repository has four delivery surfaces:
    Japanese from `docs/llm-foundation/` at `/ja/`, English from
    `docs/research-reports/` at `/en/`. A page's route is its path inside its
    content directory — there is no rewrite layer — so the two locales mirror
-   (`/en/<base>` ↔ `/ja/<base>`, dated frames included) and the language
+   (`/en/<base>` ↔ `/ja/<base>`) and the language
    switcher lands on the same study. The sidebar order and labels come from
    `packages/tech/src/research/domain/site.ts`. Each locale is its own build, so
    pages link only within their own language (`pageLink`); plggpress's dead-link
    check fails `make build` on any broken one. Images are written once beside
-   the English pages and `build.mjs` copies every `images/` directory into both
-   locales. `make docs` runs `plggpress dev` (Japanese; `SITE_LOCALE=en` for
+   the English pages and `build.mjs` copies `research-reports/images/` into
+   both locales. The dated frames under `history/` are data the trend charts
+   read, not site pages (`srcExclude`), and articles no longer link them. `make docs` runs `plggpress dev` (Japanese; `SITE_LOCALE=en` for
    English). The project documents (ADRs, glossary, guideline) are repository
    documents, not site pages.
 2. **Foundational research** — each topic is runnable through `npm run research
@@ -151,21 +152,12 @@ This repository has four delivery surfaces:
    2026-08-18; pass `--fixture` to write the stub deliberately. `npm run research:site --
    write-indexes` regenerates the English and Japanese indexes from the same
    metadata.
-3. **Corporate copy** — `scripts/publish-research.sh copy --all` gets its ordered
-   source/destination plan from `npm run research:site -- copy-plan` and copies
-   Japanese Markdown into
-   `../qmu-co-jp/docs/llm-foundation-research/<name>.md`. The corporate site
-   (Cloudflare Workers, built from `packages/site`) renders the copies; commit
-   and deploy `qmu-co-jp` separately. See
-   `docs/adr/0003-*` for the boundary.
-4. **Hosted staging preview** — the same plggpress build, served from a
-   Cloudflare Worker so a report is reviewable by URL without a checkout. This
-   is a **preview** surface, not a publishing one: nothing about surface 3 or
-   `docs/adr/0003-*` changes, and the published articles still reach readers only
-   through `qmu-co-jp`. See *Staging preview* below.
+3. **Hosted staging preview** — the same plggpress build, served from a
+   Cloudflare Worker so a report is reviewable by URL without a checkout. See
+   *Staging preview* below.
 
-Surfaces 1 and 4 are the same site: `docs/` previewed locally and the same build
-hosted. Only surface 3 publishes.
+Surfaces 1 and 3 are the same site: `docs/` previewed locally and the same build
+hosted.
 
 ### Staging preview (Cloudflare Worker)
 
@@ -179,8 +171,8 @@ hosted. Only surface 3 publishes.
   expires and the access rule must be decided again before the next deploy.**
 - **Not indexable** — `docs/build.mjs` writes `robots.txt` with `Disallow: /`,
   and the root redirect page carries a `noindex, nofollow` meta tag. Search
-  visibility, not access, is the real risk here: drafts on `main` must not
-  compete with the published articles on qmu.co.jp.
+  visibility, not access, is the real risk here: drafts on `main` must not be
+  indexed as finished articles.
 - **Deploy** — `make deploy-docs` builds the site and deploys it to the
   `research-docs-staging` Worker. The whole path lives in the Makefile and
   `docs/wrangler.jsonc`; nothing invokes wrangler flags from a workflow file
@@ -201,59 +193,5 @@ hosted. Only surface 3 publishes.
   live until the next one. To roll back, re-run the `deploy` job on the last good
   `main` commit, or run `make deploy-docs` from that commit locally.
 
-### Reflecting research changes onto `qmu-co-jp` (via `/ship`)
-
-Publishing does not edit `qmu-co-jp` directly — that repo has its own writing
-conventions (である体), a Cloudflare Workers build (Wrangler, `packages/site`),
-and `/ship` deploy. Instead, this repo exports the Markdown and then **raises the
-ordered plan as a GitHub issue on `qmu/qmu-co-jp`**, which that repo's own loop
-ingests. As part of `/ship`, after the PR is merged:
-
-1. Refresh the published Markdown and indexes from the shared metadata:
-   `npm run research:site -- write-indexes` in `packages/tech`, then
-   `scripts/publish-research.sh copy --all` (or a single slug), so
-   `../qmu-co-jp/docs/llm-foundation-research/*.md` matches this repo's Japanese
-   reports and order. The exporter skips every destination marked `downstream` in
-   `scripts/publish-ledger.tsv` (`image-generation.md`, `agent-vm-comparison.md`)
-   — those are written by the corporate side and the plan must ask for them
-   rather than overwrite them. Commit the ledger afterwards; it records what was
-   emitted, and the next run's divergence check reads it as its baseline.
-   **Then `scripts/publish-research.sh prune --all`**, which deletes the copies
-   a renamed or retired destination left behind — `copy` writes the new name and
-   never looks at the old one, so without this a rename leaves an unreferenced
-   page on qmu-co-jp forever (the dated Japanese surveys dropped their `.ja`
-   suffix on 2026-08-19 and orphaned 19). It deletes ONLY files whose bytes still
-   match the ledger; a `downstream` mark or any downstream edit is kept and
-   reported, and it requires `--all` because the plan it compares against must be
-   the whole plan. When it reports a KEPT file, that page is qmu-co-jp's to
-   decide on — put it in the ask, do not force it.
-2. Locate the `qmu-co-jp` checkout as a **sibling of this repo** (`../qmu-co-jp`).
-   **If there is no `qmu-co-jp` repo at the same directory level, ask the user**
-   for its path.
-3. Raise the plan with **`/fb <the ask> to qmu/qmu-co-jp`**, using
-   `npm run research:site -- qmu-ticket` as the ordered payload. The carrier is a
-   GitHub issue on that repository — **never a file written into its checkout**;
-   `hooks/guard-repo-confinement.sh` refuses every other route, and composing a
-   file there with a shell redirect to evade it is the bypass the guard exists to
-   prevent. The ask tells qmu-co-jp to copy/delete Markdown, update navigation and
-   JP/EN indexes in the same order, verify with the site build (`npm run build` in
-   `packages/site`), then commit and deploy via that repo's own `/ship`
-   (`scripts/deploy.sh`, which runs `npm run deploy` = build + `wrangler deploy`
-   to Cloudflare Workers).
-4. **Tell the user to run `/drive` in `qmu-co-jp`** to apply it.
-
-**Live blocker (2026-08-12) — `qmu/workaholic#384`.** The outbound backstop
-refuses the generated payload: two of its lines carry this repository's basename
-as an ordinary English word — the emitter's heading
-(`packages/tech/src/research/domain/site.ts:1331`) and the published article title
-`Deep research APIs`, which cannot be reworded because it doubles as the
-destination's sidebar label. Until that lands, step 3 cannot send the payload
-verbatim. Step 1 has already placed the files in the sibling checkout, so the
-interim path is a `/drive` there over those working-tree changes.
-
-The route was `/request`, writing a ticket into the sibling repo's
-`.workaholic/tickets/todo/`, until 2026-08-05; that command and its
-`submit-request.sh` no longer exist. Archived artifacts naming it are history.
-
 CI must be green before merge to `main` (type-check, tests, lint, dependency
-audit, and — once the site lands — an accessibility check).
+audit).
