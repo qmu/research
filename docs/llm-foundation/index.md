@@ -69,6 +69,11 @@ JSON スキーマ制約、長さ指示追従、情報精度の比較。
 公開ドキュメントに基づく agent framework / runtime の設計比較。設計比較 / 未測定 / 要確認 の provenance を各セルに明記する。
 英語ソースは [Agent SDK comparison](/en/agent-sdk-comparison)。
 
+### [エージェントCLIの相互呼び出しと利用規約](/ja/agent-cli-headless-terms)
+
+Antigravity CLI・Codex CLI・Claude Code を他社エージェントからヘッドレスで呼ぶことの、各社の規約・公式提供物での扱いを一次情報で整理する。法的判断ではない。
+英語ソースは [Agent CLI cross-invocation and terms](/en/agent-cli-headless-terms)。
+
 ### [コンピュータ操作](/ja/computer-use-comparison)
 
 API ネイティブなコンピュータ操作エージェントの、固定 Playwright ハーネス上での固定ブラウザタスク群に対するタスク成功率・手数・レイテンシ・実時間・タスク単価の比較。

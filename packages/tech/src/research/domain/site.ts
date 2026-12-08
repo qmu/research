@@ -733,6 +733,51 @@ export const publishedResearchTopics: ReadonlyArray<ResearchSiteTopic> = [
     },
   },
   {
+    // Reference topic (terms survey, not measured): both pages are
+    // hand-authored from vendors' primary sources; no LLM stage runs.
+    id: "agent-cli-terms",
+    artifactBase: "agent-cli-headless-terms",
+    npmScript: "npm run research -- agent-cli-terms --fixture",
+    source: {
+      text: "Agent CLI cross-invocation and terms",
+      docsPath: "docs/research-reports/agent-cli-headless-terms.md",
+      summary:
+        "How Google, OpenAI, and Anthropic terms and official tooling treat headless invocation of Antigravity CLI, Codex CLI, and Claude Code from another vendor's agent — from primary sources, not legal advice.",
+    },
+    japanese: {
+      text: "エージェントCLIの相互呼び出しと利用規約",
+      docsPath: "docs/llm-foundation/agent-cli-headless-terms.md",
+      summary:
+        "Antigravity CLI・Codex CLI・Claude Code を他社エージェントからヘッドレスで呼ぶことの、各社の規約・公式提供物での扱いを一次情報で整理する。法的判断ではない。",
+    },
+    qmuSlug: "agent-cli-headless-terms",
+    design: {
+      cadence: "quarterly",
+      offCadenceTrigger:
+        "a terms, FAQ, or official-tooling change at Google Antigravity, OpenAI Codex, or Anthropic Claude Code",
+      subjects:
+        "Google Antigravity CLI, OpenAI Codex CLI, Anthropic Claude Code — vendor terms, documentation, and official tooling only",
+      metrics: [
+        {
+          name: "termsClassification",
+          unit: "provenance-labelled cells",
+          direction: "reference",
+        },
+      ],
+      trialsPerRun: {
+        minimum: 0,
+        maximum: 0,
+        premises:
+          "hand-authored survey over public vendor documents; no measurement calls",
+      },
+      costPerRun: {
+        ceilingUsd: 0,
+        premises: "keyless and costless; reads public documentation only",
+      },
+      accumulates: "dated revisions of the terms survey, one frame per archive",
+    },
+  },
+  {
     id: "computer-use",
     artifactBase: "computer-use-comparison",
     npmScript: "npm run research -- computer-use --real",

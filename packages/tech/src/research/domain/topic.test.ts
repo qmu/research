@@ -73,6 +73,7 @@ describe("topic registry", () => {
       "accuracy",
       "llm-model-comparison",
       "agent-sdk",
+      "agent-cli-terms",
     ]) {
       expect(requireTopic(id).fixtureRewritesCurrentPage).toBeUndefined();
     }
