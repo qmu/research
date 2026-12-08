@@ -1,9 +1,10 @@
 // Build both locales with plggpress, then copy what plggpress does not:
 // the article images the pipeline writes beside the pages, the root
-// redirect, and robots.txt. The staging site must not be indexed
-// (see CLAUDE.md, Staging preview).
+// redirect, and robots.txt. The staging build must not be indexed; the
+// production build (SITE_TARGET=production, research.qmu.co.jp) may be
+// (see CLAUDE.md, Deploy).
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const out = "dist";
@@ -26,4 +27,11 @@ for (const locale of ["en", "ja"]) {
 }
 
 cpSync("public", out, { recursive: true });
-writeFileSync(join(out, "robots.txt"), "User-agent: *\nDisallow: /\n");
+const production = process.env.SITE_TARGET === "production";
+writeFileSync(join(out, "robots.txt"), `User-agent: *\n${production ? "Allow" : "Disallow"}: /\n`);
+// The root page is only a redirect, so it stays out of the index either way;
+// in production crawlers may still follow it into the locales.
+if (production) {
+  const root = join(out, "index.html");
+  writeFileSync(root, readFileSync(root, "utf8").replace('content="noindex, nofollow"', 'content="noindex, follow"'));
+}

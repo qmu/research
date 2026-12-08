@@ -14,7 +14,8 @@
     "dev": "plggpress dev --config site.config.ts --contentDir ${SITE_LOCALE:-ja}",
     "build": "node build.mjs",
     "deploy": "wrangler deploy",
-    "deploy:dry": "wrangler deploy --dry-run"
+    "deploy:dry": "wrangler deploy --dry-run",
+    "deploy:production": "wrangler deploy --config wrangler.production.jsonc"
   },
   "dependencies": {
     "plggpress": "^0.2.15"

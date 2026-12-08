@@ -118,3 +118,19 @@ CLAUDE.md's *Staging preview → Recovery*: re-run the `deploy` job on the last
 good `main` commit, or run `make deploy-docs` from that commit locally. The same
 applies in reverse — a merge that deploys broken content is live until the next
 merge.
+
+## Production (research.qmu.co.jp)
+
+Since 2026-12 this repository also owns the production site, served by the
+`qmu-research-site` Worker (`docs/wrangler.production.jsonc`). It is **not**
+deployed on merge: a developer runs, from an up-to-date `main`,
+
+```
+CLOUDFLARE_ACCOUNT_ID=<qmu account id> make deploy-production
+```
+
+which builds with `SITE_TARGET=production` (`robots.txt` `Allow: /`) and runs
+`wrangler deploy --config wrangler.production.jsonc`. Confirm with
+`curl -s -o /dev/null -w '%{http_code}' https://research.qmu.co.jp/ja/` (200)
+and that a page changed by the release shows its new text. As on staging, the
+served `/robots.txt` may be Cloudflare's managed file rather than the built one.

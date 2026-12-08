@@ -121,7 +121,7 @@ edit files itself.
 
 ## Deploy
 
-This repository has three delivery surfaces:
+This repository has four delivery surfaces:
 
 1. **Preview site** — the site is built by **plggpress**, the same generator as
    the other qmu documentation sites (plgg, qmu.co.jp). `docs/site.config.ts`
@@ -156,8 +156,25 @@ This repository has three delivery surfaces:
    Cloudflare Worker so a report is reviewable by URL without a checkout. See
    *Staging preview* below.
 
-Surfaces 1 and 3 are the same site: `docs/` previewed locally and the same build
-hosted.
+4. **Production site** — the same build with `SITE_TARGET=production`, served
+   at `https://research.qmu.co.jp`. See *Production site* below.
+
+Surfaces 1, 3 and 4 are the same site: `docs/` previewed locally and the same
+build hosted.
+
+### Production site (Cloudflare Worker)
+
+- **URL** — `https://research.qmu.co.jp`, served by the `qmu-research-site`
+  Worker (`docs/wrangler.production.jsonc`). That Worker and hostname used to be
+  deployed from `qmu-co-jp`; this repository owns them since 2026-12, and
+  qmu.co.jp no longer carries research pages.
+- **Indexable** — the production build writes `robots.txt` with `Allow: /`;
+  the root redirect page stays `noindex` but lets crawlers follow into `/ja/`
+  and `/en/`.
+- **Deploy** — not on merge. A developer releases with
+  `CLOUDFLARE_ACCOUNT_ID=<qmu account> make deploy-production` from an up-to-date
+  `main`, using a local `wrangler login` or `CLOUDFLARE_API_TOKEN`. Confirm with
+  `curl -s https://research.qmu.co.jp/ja/` (200) and `/robots.txt`.
 
 ### Staging preview (Cloudflare Worker)
 
