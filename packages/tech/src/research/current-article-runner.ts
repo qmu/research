@@ -91,7 +91,7 @@ export const readHistoryFrames = async (
       if (!entry.isDirectory()) continue;
       const directory = `docs/research-reports/history/${topic.id}/${entry.name}`;
       const sourcePath = `${directory}/${topic.artifactBase}.md`;
-      const japanesePath = `${directory}/${topic.artifactBase}.ja.md`;
+      const japanesePath = `docs/llm-foundation/history/${topic.id}/${entry.name}/${topic.artifactBase}.md`;
       const dataPath = `${directory}/${topic.artifactBase}.data.json`;
       const imagesDir = `${directory}/${IMAGE_ASSET_DIR_NAME}`;
       const frame: {

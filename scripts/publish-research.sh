@@ -12,7 +12,7 @@
 #   copy              Copy the published Japanese reports to qmu-co-jp as plain
 #                     Markdown. The --all set is generated from the shared
 #                     research site metadata so the publish order matches the
-#                     VitePress sidebar order.
+#                     site sidebar order.
 #   prune             Delete destinations this exporter emitted that the current
 #                     plan no longer contains -- the copies a renamed or retired
 #                     destination leaves behind. Deletes ONLY files whose bytes

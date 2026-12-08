@@ -11,7 +11,7 @@ const frameWithImages: ResearchHistoryFrame = {
   sourcePath:
     "docs/research-reports/history/image-generation/2026-08-01T00-00-00-000Z/image-generation-comparison.md",
   japanesePath:
-    "docs/research-reports/history/image-generation/2026-08-01T00-00-00-000Z/image-generation-comparison.ja.md",
+    "docs/llm-foundation/history/image-generation/2026-08-01T00-00-00-000Z/image-generation-comparison.md",
   dataPath:
     "docs/research-reports/history/image-generation/2026-08-01T00-00-00-000Z/image-generation-comparison.data.json",
   imagesDir:

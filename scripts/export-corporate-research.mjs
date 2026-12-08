@@ -74,7 +74,7 @@ const writeDraft = (slug, body) => {
 const insightBody = (insightsBase) => {
   try {
     const raw = readFileSync(
-      resolve(repoRoot, `docs/research-reports/${insightsBase}.insights.ja.md`),
+      resolve(repoRoot, `docs/llm-foundation/${insightsBase}.md`),
       "utf8",
     );
     const match = raw.match(/^---\n[\s\S]*?\n---\n?([\s\S]*)$/);

@@ -41,7 +41,21 @@ const currentPages = publishedResearchTopics.flatMap((topic) => [
   topic.japanese.docsPath,
 ]);
 
-const framePages = collectMarkdownFiles("docs/research-reports/history");
+const framePages = [
+  ...collectMarkdownFiles("docs/research-reports/history"),
+  ...collectMarkdownFiles("docs/llm-foundation/history"),
+];
+
+// Images live once, beside the English pages; the site build copies every
+// `images/` directory to the same relative path in both locales. A Japanese
+// page's `images/...` therefore resolves against its English mirror.
+const imageBaseDir = (page: string): string =>
+  dirname(
+    resolve(
+      repoRoot,
+      page.replace(/^docs\/llm-foundation\//, "docs/research-reports/"),
+    ),
+  );
 
 describe("embedded image references resolve on disk", () => {
   const pages = [...currentPages, ...framePages];
@@ -58,7 +72,7 @@ describe("embedded image references resolve on disk", () => {
       const markdown = readFileSync(absolute, "utf8");
       for (const ref of markdownImageRefs(markdown)) {
         if (!isLocalRef(ref)) continue;
-        const target = resolve(dirname(absolute), ref);
+        const target = resolve(imageBaseDir(page), ref);
         if (!existsSync(target)) missing.push(`${page} -> ${ref}`);
       }
     }

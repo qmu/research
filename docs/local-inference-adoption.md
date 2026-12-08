@@ -1,17 +1,12 @@
-<script setup>
-import AdoptionRecovery from './.vitepress/theme/AdoptionRecovery.vue'
-import recoveryFixture from '../packages/tech/src/adoption-recovery/fixtures/missing-metrics.json'
-</script>
-
 # Local inference adoption — 再計測要求
+
+> 2026-12-08: サイトを plggpress に移したため、ページ内の対話式フォーム（Vue 部品）は廃止した。要求の作成・保存は下記の CLI で行う。以下の「ページ」「ブラウザ」の記述は廃止前の挙動である。
 
 速度・品質・固定 tier のメモリ余白は、同じ実行の証拠がそろうまで採否未確定です。このページの合成欠測行では、TTFT の `MEASURE-FAILED` とピーク RSS の `NO-FIELD` から同じ条件の再計測要求を作成・再作成できます。実測の採用結果は示していません。
 
-<AdoptionRecovery :context="recoveryFixture" />
-
 ## 要求を保存する
 
-`packages/tech` で、ページからダウンロードした `adoption-recovery-intent.json` を渡します。元計測 JSON の保存先と信頼する比較コンテキストは運用者が指定します。JSON のフィールドからコマンド・パスを組み立てることはありません。
+`packages/tech` で、`adoption-recovery-intent.json` を渡します。元計測 JSON の保存先と信頼する比較コンテキストは運用者が指定します。JSON のフィールドからコマンド・パスを組み立てることはありません。
 
 ```sh
 node --import tsx/esm src/entrypoints/save-adoption-recovery.ts \

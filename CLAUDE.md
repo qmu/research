@@ -6,7 +6,8 @@ Guidance for AI agents and developers working in this repository.
 
 Public, reproducible foundational research for qmu.co.jp. Research topics ship as
 runnable code under `packages/`; result pages are Markdown under
-`docs/research-reports/`, previewed with VitePress and published to the corporate
+`docs/research-reports/` (English) and `docs/llm-foundation/` (Japanese), previewed
+with plggpress and published to the corporate
 site (`../qmu-co-jp`) as a one-directional Markdown copy.
 
 ## Conventions
@@ -122,25 +123,21 @@ edit files itself.
 
 This repository has four delivery surfaces:
 
-1. **Preview site** — `make docs` serves the VitePress site under `docs/`. The
-   site exposes `LLMs Research` (English source reports) and `LLM基礎検証`
-   (Japanese articles) in the same topic order. The order and labels come from
-   `packages/tech/src/research/domain/site.ts`, not parallel hand-written lists.
-   **The two languages are VitePress locales, one per URL prefix** — `/en/…`
-   and `/ja/…` — so the header carries the theme's language switcher beside the
-   appearance toggle and the sidebar holds one language at a time. The Markdown
-   files stay where the pipeline writes them (both languages under
-   `docs/research-reports/`, the Japanese article as `<base>.insights.ja.md`);
-   `docsRewriteTarget` in `site.ts` maps that layout onto the routes and is fed
-   to VitePress's `rewrites`, so no file moved and no runner path changed. The
-   routes are deliberately MIRRORED (`/en/<base>` ↔ `/ja/<base>`, the dated
-   frames included) because the switcher swaps only the locale segment — a page
-   whose counterpart sat elsewhere would switch into a 404. Links in the repo
-   are generated from the same function (`docsRoute`, `localeRelativeRoute`),
-   so a link and its page cannot disagree, and `make build` fails on any that
-   do. The English-only project documents (ADRs, glossary, guideline) belong to
-   no locale and keep root routes, where the theme hides the switcher. `/`
-   holds no content: `docs/public/index.html` redirects it to `/en/`.
+1. **Preview site** — the site is built by **plggpress**, the same generator as
+   the other qmu documentation sites (plgg, qmu.co.jp). `docs/site.config.ts`
+   is the one config; `docs/build.mjs` runs `plggpress build` once per locale:
+   Japanese from `docs/llm-foundation/` at `/ja/`, English from
+   `docs/research-reports/` at `/en/`. A page's route is its path inside its
+   content directory — there is no rewrite layer — so the two locales mirror
+   (`/en/<base>` ↔ `/ja/<base>`, dated frames included) and the language
+   switcher lands on the same study. The sidebar order and labels come from
+   `packages/tech/src/research/domain/site.ts`. Each locale is its own build, so
+   pages link only within their own language (`pageLink`); plggpress's dead-link
+   check fails `make build` on any broken one. Images are written once beside
+   the English pages and `build.mjs` copies every `images/` directory into both
+   locales. `make docs` runs `plggpress dev` (Japanese; `SITE_LOCALE=en` for
+   English). The project documents (ADRs, glossary, guideline) are repository
+   documents, not site pages.
 2. **Foundational research** — each topic is runnable through `npm run research
    -- <topic> --real` or its topic-specific npm script. After a run, use
    `npm run research:archive -- <topic> --generated-at <iso>` to keep the
@@ -161,7 +158,7 @@ This repository has four delivery surfaces:
    (Cloudflare Workers, built from `packages/site`) renders the copies; commit
    and deploy `qmu-co-jp` separately. See
    `docs/adr/0003-*` for the boundary.
-4. **Hosted staging preview** — the same VitePress build, served from a
+4. **Hosted staging preview** — the same plggpress build, served from a
    Cloudflare Worker so a report is reviewable by URL without a checkout. This
    is a **preview** surface, not a publishing one: nothing about surface 3 or
    `docs/adr/0003-*` changes, and the published articles still reach readers only
@@ -180,12 +177,10 @@ hosted. Only surface 3 publishes.
   `github.com/qmu/research` at the same commit; an access gate would add no
   confidentiality. **If this repository is ever made private, that reasoning
   expires and the access rule must be decided again before the next deploy.**
-- **Not indexable** — the build emits `robots.txt` with `Disallow: /` and a
-  `noindex, nofollow` robots meta tag, and emits no sitemap. Search visibility,
-  not access, is the real risk here: drafts on `main` must not compete with the
-  published articles on qmu.co.jp. Setting `DOCS_PUBLIC_HOSTNAME` flips all
-  three signals together (`docs/.vitepress/config.ts`) and is how a genuinely
-  public surface would opt in — the staging deploy leaves it unset.
+- **Not indexable** — `docs/build.mjs` writes `robots.txt` with `Disallow: /`,
+  and the root redirect page carries a `noindex, nofollow` meta tag. Search
+  visibility, not access, is the real risk here: drafts on `main` must not
+  compete with the published articles on qmu.co.jp.
 - **Deploy** — `make deploy-docs` builds the site and deploys it to the
   `research-docs-staging` Worker. The whole path lives in the Makefile and
   `docs/wrangler.jsonc`; nothing invokes wrangler flags from a workflow file

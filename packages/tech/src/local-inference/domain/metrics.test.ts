@@ -50,7 +50,10 @@ describe("metrics", () => {
 
   it("always reports startup time and peak RSS as NOT-RUN", () => {
     for (const failed of [false, true]) {
-      const result = metrics({ firstMs: 1, lastMs: 2, completionTokens: 1 }, failed);
+      const result = metrics(
+        { firstMs: 1, lastMs: 2, completionTokens: 1 },
+        failed,
+      );
       expect(result.startup_time).toEqual({
         value: null,
         unit: "s",

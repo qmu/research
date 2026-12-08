@@ -6,9 +6,8 @@ outputs/*
 # Local git worktrees (one per in-flight mission; registered in .git/worktrees/)
 .worktrees/
 
-# VitePress
-docs/.vitepress/cache/
-docs/.vitepress/dist/
+# plggpress build output
+docs/dist/
 
 # Wrangler's local state for the docs Worker (build output, uploaded-asset
 # manifest, local dev storage) — regenerated on every deploy.

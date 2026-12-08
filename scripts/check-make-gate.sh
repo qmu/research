@@ -47,7 +47,7 @@ make_package other 0
 make_package bad 1
 
 # The docs line of \`build\` is a separate, already-checked recipe line; point it
-# at a no-op so this check never runs the real VitePress build.
+# at a no-op so this check never runs the real site build.
 mkdir -p "$FIXTURE/docs"
 cat > "$FIXTURE/docs/package.json" <<'EOF'
 { "name": "gate-fixture-docs", "version": "1.0.0", "private": true,

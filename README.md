@@ -33,7 +33,7 @@ All common operations run through `make`. Run `make help` for the list.
 | `make test`     | Type-check and run unit tests in every package.               |
 | `make lint`     | Lint and format-check every package.                          |
 | `make format`   | Apply formatting across every package.                        |
-| `make docs`     | Run the local research preview site (VitePress).              |
+| `make docs`     | Run the local research site (plggpress dev).                  |
 | `make publish`  | Copy finished research Markdown to the corporate site.        |
 
 Continuous integration invokes these same commands, so what runs in CI is what

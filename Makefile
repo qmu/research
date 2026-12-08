@@ -36,7 +36,7 @@ if [ "$$rc" -ne 0 ]; then echo "make: $(1) FAILED in:$$failed" >&2; fi; \
 exit $$rc
 endef
 
-.PHONY: help install install-docs build test lint format docs a11y deploy-docs drift gate ledger lockfiles publish-guard publish
+.PHONY: help install install-docs build test lint format docs deploy-docs drift gate ledger lockfiles publish-guard publish
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -65,11 +65,8 @@ lint: ## Lint and format-check every package
 format: ## Apply formatting across every package
 	$(call for_each_package,format,npm run format)
 
-docs: ## Run the local research preview site (VitePress)
+docs: ## Run the local research site (plggpress dev; SITE_LOCALE=en for English)
 	@cd $(DOCS_DIR) && npm run dev
-
-a11y: ## Check the built preview site against WCAG 2.2 AA (needs `make build`)
-	@cd $(DOCS_DIR) && npm run a11y
 
 # The whole deploy path lives here rather than in workflow YAML ("one runner"):
 # CI's deploy job runs exactly this target, so the same command releases the

@@ -7,23 +7,19 @@
   },
   "private": true,
   "type": "module",
-  "description": "VitePress preview site for research result pages.",
+  "description": "The research site (ja/en), built by plggpress.",
   "license": "MIT",
   "author": "qmu co.,Inc.",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
-    "a11y": "start-server-and-test 'vitepress preview --port 4173' http://localhost:4173 'pa11y-ci'",
+    "dev": "plggpress dev --config site.config.ts --contentDir ${SITE_LOCALE:-ja}",
+    "build": "node build.mjs",
     "deploy": "wrangler deploy",
     "deploy:dry": "wrangler deploy --dry-run"
   },
-  "devDependencies": {
-    "vitepress": "^1.6.3",
-    "wrangler": "^4.123.0"
+  "dependencies": {
+    "plggpress": "^0.2.15"
   },
-  "optionalDependencies": {
-    "pa11y-ci": "^4.1.1",
-    "start-server-and-test": "^3.0.12"
+  "devDependencies": {
+    "wrangler": "^4.123.0"
   }
 }
