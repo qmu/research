@@ -277,6 +277,17 @@ export const TOPICS: ReadonlyArray<TopicSpec> = [
     kind: "article",
     articlePath: "docs/llm-foundation/agent-sdk-comparison.md",
   },
+  {
+    id: "agent-cli-terms",
+    title:
+      "Agent CLI cross-invocation and terms: how vendor terms treat headless invocation of Antigravity / Codex / Claude Code CLIs from other agents (reference, not measured)",
+    artifactBase: "agent-cli-headless-terms",
+    modes: ["fixture", "estimate", "real"],
+    modeArgv: { fixture: [], estimate: [], real: [] },
+    stages: ["benchmark"],
+    kind: "article",
+    articlePath: "docs/llm-foundation/agent-cli-headless-terms.md",
+  },
 ];
 
 export const findTopic = (id: string): TopicSpec | undefined =>
