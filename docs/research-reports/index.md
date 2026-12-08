@@ -14,9 +14,6 @@ the reproducible source for each topic; keyless fixture outputs remain available
 as self-tests but do not replace owner-triggered real measurements on the public
 reading path.
 
-Past generated frames are listed in
-[History](/history).
-
 **Topics**
 
 - [Foundation model catalog](/foundation-models) — A reference catalog of the compared models: provider, tier, price, effort, and API surface.

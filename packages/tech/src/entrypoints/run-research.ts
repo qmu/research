@@ -11,7 +11,6 @@ import { runInsightsStage } from "../research/insights-runner";
 import { runTranslationStage } from "../research/translate-runner";
 import { runReportTranslation } from "../research/report-translation-runner";
 import {
-  appendRelatedToTopicPages,
   composeCurrentPagesFromLatestMeasuredFrame,
   composeTopicCurrentArticle,
 } from "../research/current-article-runner";
@@ -155,11 +154,6 @@ export const main = async (): Promise<void> => {
           mode,
           generatedAt: nowIso(),
         });
-        // The per-language past-survey links are appended after translation, so
-        // the English and Japanese pages each link their own-language frames.
-        if (mode === "real") {
-          await appendRelatedToTopicPages(spec.id);
-        }
       } else {
         await runTranslationStage({ spec, mode, generatedAt: nowIso() });
       }
@@ -194,9 +188,7 @@ export const main = async (): Promise<void> => {
         spec.id,
         { fixtureRenderAside: true },
       );
-      if (!restored && (await composeTopicCurrentArticle(spec.id))) {
-        await appendRelatedToTopicPages(spec.id, ["en"]);
-      }
+      if (!restored) await composeTopicCurrentArticle(spec.id);
     }
   }
 };

@@ -108,9 +108,3 @@ npm run research -- svg-generation --real
 実行記録一式は [`svg-generation-comparison.data.json`](./svg-generation-comparison.data.json) としてコミットされている: 呼び出しごとのプロンプト、レイテンシ、SVGのバイト長、出力トークン数、生成されたSVGソース、判定モデルによる制約ごとの判定結果、そしてすべてのスコアが含まれる。
 
 生成日時: 2026-07-18T11:29:34.171Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-18T11:29:34.171Z](./history/svg-generation/2026-07-18T11-29-34-171Z/svg-generation-comparison)

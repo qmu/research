@@ -166,10 +166,3 @@ _meeting-document-minutes_
 実行結果の完全な記録は [`image-generation-comparison.data.json`](./image-generation-comparison.data.json) としてコミットされている：呼び出しごとのプロンプト、レイテンシ、画像のバイト長、判定回答、スコアを含む。
 
 生成日時: 2026-07-18T15:04:12.341Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-18T15:04:12.341Z](./history/image-generation/2026-07-18T15-04-12-341Z/image-generation-comparison)
-- [2026-07-17T00:53:39.901Z](./history/image-generation/2026-07-17T00-53-39-901Z/image-generation-comparison)

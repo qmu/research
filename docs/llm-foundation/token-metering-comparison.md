@@ -314,9 +314,3 @@ npm run research -- token-metering --real
 完全な実行記録は [`token-metering-comparison.real.data.json`](./token-metering-comparison.real.data.json) としてコミットされている：サンプルごとの計測値、フィッティングされた較正値、クラスごとの誤差範囲、エッジケースプローブの読み取り値、および費用が含まれる。
 
 生成日時：2026-07-17T03:02:34.699Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-17T03:02:34.699Z](./history/token-metering/2026-07-17T03-02-34-699Z/token-metering-comparison)

@@ -1,6 +1,5 @@
 import { renderTimeSeriesChart } from "../../research-report/domain/chart.js";
 import {
-  localeRelativeRoute,
   type MetricDirection,
   type ResearchHistoryFrame,
   type ResearchSiteTopic,
@@ -164,45 +163,6 @@ export const buildTrendBlock = (
 
 export type ArticleLanguage = "en" | "ja";
 
-/** Link a frame's article IN ONE LANGUAGE, relative to the language section
- * the current page sits in — `/en/` or `/ja/` on this site, and the matching
- * qmu-co-jp section once published. English → the `.md` frame; Japanese → the
- * `.ja.md` frame, which serves under the same name as its English counterpart.
- * Undefined when that language's frame is absent. */
-const frameArticleLink = (
-  frame: ResearchHistoryFrame,
-  language: ArticleLanguage,
-): string | undefined => {
-  const path = language === "ja" ? frame.japanesePath : frame.sourcePath;
-  return path === undefined ? undefined : localeRelativeRoute(path);
-};
-
-/**
- * The 過去の調査 block for ONE language: a single link per earlier dated
- * survey, newest-first, to that survey's article in the SAME language as the
- * page it is appended to. This is why it is generated per language (not
- * translated): translation would keep the English URLs, and the English and
- * Japanese pages must each link their own frames so the links resolve in both
- * qmu-co-jp language sections. Returns "" when there is no earlier survey with
- * an article in this language.
- */
-export const buildRelatedBlock = (
-  frames: ReadonlyArray<ResearchHistoryFrame>,
-  language: ArticleLanguage,
-): string => {
-  const past = [...frames].sort((left, right) =>
-    right.generatedAt.localeCompare(left.generatedAt),
-  );
-  const lines = past.flatMap((frame) => {
-    const link = frameArticleLink(frame, language);
-    return link === undefined ? [] : [`- [${frame.generatedAt}](${link})`];
-  });
-  if (lines.length === 0) return "";
-  return `**過去の調査 / Past surveys in this series**\n\nEarlier dated surveys of this topic, newest first — each a complete article for its run.\n\n${lines.join(
-    "\n",
-  )}`;
-};
-
 /**
  * Inject the 推移 (trend) block before "## 5." (end of §4 Verification
  * Results). The trend is composed into the English page BEFORE translation, so
@@ -224,21 +184,6 @@ export const composeCurrentArticle = (
     ? `${out}\n${trendBlock.trim()}\n`
     : `${out.slice(0, index)}\n${trendBlock.trim()}\n${out.slice(index)}`;
 };
-
-/**
- * Append the 過去の調査 (past surveys) block at the end of §7 Verification
- * Data (the last section). Applied AFTER translation, per language, so each
- * page links its own-language frames. An empty block is a no-op. Idempotent:
- * an article that already carries a past-surveys block is returned unchanged,
- * so re-running an append pass can never stack a second block.
- */
-export const appendRelatedBlock = (
-  articleMarkdown: string,
-  relatedBlock: string,
-): string =>
-  relatedBlock.trim() === "" || articleMarkdown.includes(RELATED_LABEL)
-    ? articleMarkdown
-    : `${articleMarkdown.replace(/\n+$/, "\n")}\n${relatedBlock.trim()}\n`;
 
 /**
  * Remove the two cross-run survey-series blocks (推移 / 過去の調査) from a

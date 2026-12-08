@@ -1,8 +1,6 @@
 // Cloudflare Worker that serves the built research preview site.
 //
-// This is a hosted PREVIEW surface, not a publishing surface: the published
-// articles still travel to qmu-co-jp as Markdown (docs/adr/0003-*). See the
-// Deploy section of CLAUDE.md.
+// See the Deploy section of CLAUDE.md.
 //
 // Nothing here is invoked with wrangler flags from a workflow file — the deploy
 // runs through `make deploy-docs`, which calls the `deploy` script in

@@ -124,9 +124,3 @@ Each provider's record traces to its public status source, the fetch cutoff (`as
 | xAI | [`https://status.x.ai/`](https://status.x.ai/) | html | 2026-07-09T03:55:03.571Z | 0 | — | failed: HTTP 403 Forbidden |
 
 The computed trends are in [`llm-availability.data.json`](./llm-availability.data.json); the accumulated per-provider incident history is committed under `docs/research-reports/availability-history/`.
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:08:12.753Z](./history/availability/2026-07-09T11-08-12-753Z/llm-availability)

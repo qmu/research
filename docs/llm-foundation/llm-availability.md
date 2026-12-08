@@ -130,9 +130,3 @@ npm run availability
 | xAI | [`https://status.x.ai/`](https://status.x.ai/) | html | 2026-07-09T03:55:03.571Z | 0 | — | failed: HTTP 403 Forbidden |
 
 算出済みのトレンドは[`llm-availability.data.json`](./llm-availability.data.json)にあり、各プロバイダーについて蓄積されたインシデント履歴は`docs/research-reports/availability-history/`配下にコミットされている。
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:08:12.753Z](./history/availability/2026-07-09T11-08-12-753Z/llm-availability)

@@ -62,7 +62,9 @@ describe("current pages of topics with a measured dated frame", () => {
       ).toBeDefined();
       expect(current).toContain(measuredLine as string);
       expect(current).toContain("**推移 / Trend across surveys**");
-      expect(current).toContain("**過去の調査 / Past surveys in this series**");
+      expect(current).not.toContain(
+        "**過去の調査 / Past surveys in this series**",
+      );
     }
   });
 

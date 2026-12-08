@@ -118,9 +118,3 @@ OCRのフィクスチャ経路および実データ経路は、外部クラウ�
 | synthetic-invoice-001 | フィクスチャ実行時にレンダリング |
 
 生成日時: 2026-01-01T00:00:00.000Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-09T11:03:48.277Z](./history/ocr/2026-07-09T11-03-48-277Z/ocr-comparison)

@@ -12,7 +12,6 @@ the same word across code, documents, commits, diagrams, and conversation.
 | benchmark         | A research that measures and compares the behavior of systems or models. |
 | result page       | The Markdown write-up of a research, under `docs/research-reports/`.     |
 | preview site      | The plggpress site that renders result pages before publication.       |
-| publish           | Copy a finished result page to the corporate site (`../qmu-co-jp`).      |
 | foundational research | Research published on qmu.co.jp under the `/research` section.       |
 | trial             | One full execution of a topic's measurement, producing a data artifact and report at a point in time. |
 | uniform trial report | The dated frame a trial leaves under `docs/research-reports/history/`, in the same format every time. |

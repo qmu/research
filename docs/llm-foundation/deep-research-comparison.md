@@ -108,9 +108,3 @@ npm run research -- deep-research --real
 完全な実行記録は[`deep-research-comparison.data.json`](./deep-research-comparison.data.json)としてコミットされています：呼び出しごとのレイテンシ、コスト、引用ドメイン、判定回答、スコアを含みます。
 
 生成日時: 2026-07-19T02:12:52.868Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-19T02:12:52.868Z](./history/deep-research/2026-07-19T02-12-52-868Z/deep-research-comparison)

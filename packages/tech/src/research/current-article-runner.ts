@@ -17,12 +17,9 @@ import {
 } from "./domain/site";
 import { copyImageDir } from "../image-generation/domain/image-store";
 import {
-  appendRelatedBlock,
-  buildRelatedBlock,
   buildTrendBlock,
   composeCurrentArticle,
   latestCompleteFrame,
-  type ArticleLanguage,
 } from "./domain/current-article";
 import {
   framesInTendencyWindow,
@@ -267,10 +264,7 @@ export const composeCurrentPagesFromLatestMeasuredFrame = async (
   await mkdir(dirname(currentPath), { recursive: true });
   await writeFile(
     currentPath,
-    appendRelatedBlock(
-      composeCurrentArticle(frameArticle, trendBlock),
-      buildRelatedBlock(frames, "en"),
-    ),
+    composeCurrentArticle(frameArticle, trendBlock),
     "utf8",
   );
   if (currentDataPath !== undefined) {
@@ -298,10 +292,7 @@ export const composeCurrentPagesFromLatestMeasuredFrame = async (
     await mkdir(dirname(japanesePath), { recursive: true });
     await writeFile(
       japanesePath,
-      appendRelatedBlock(
-        composeCurrentArticle(frameJapanese, trendBlock),
-        buildRelatedBlock(frames, "ja"),
-      ),
+      composeCurrentArticle(frameJapanese, trendBlock),
       "utf8",
     );
   }
@@ -339,60 +330,12 @@ export const composeTopicCurrentArticle = async (
   return true;
 };
 
-/**
- * Append the 過去の調査 (past surveys) block to a topic's English and Japanese
- * current pages, AFTER translation — each page links its own-language frames,
- * so the links resolve in both qmu-co-jp language sections. Returns the number
- * of pages written. `languages` narrows the write to the pages that were
- * freshly (re-)rendered: the keyless fixture path rewrites only the English
- * page, so it passes `["en"]` to leave the committed Japanese page untouched
- * (the block is append-only, never idempotent).
- */
-export const appendRelatedToTopicPages = async (
-  topicId: string,
-  languages: ReadonlyArray<ArticleLanguage> = ["en", "ja"],
-): Promise<number> => {
-  const topic = findPublishedResearchTopic(topicId);
-  if (topic === undefined) return 0;
-  // Same guard as composeTopicCurrentArticle: hand-authored article-kind
-  // pages never receive survey-series blocks.
-  if (findTopic(topicId)?.kind === "article") return 0;
-  const root = repoRoot();
-  const frames = framesInTendencyWindow(await readHistoryFrames(topicId));
-  let written = 0;
-  const allPages: ReadonlyArray<{ path: string; language: ArticleLanguage }> = [
-    { path: topic.source.docsPath, language: "en" },
-    { path: topic.japanese.docsPath, language: "ja" },
-  ];
-  const pages = allPages.filter((page) => languages.includes(page.language));
-  for (const page of pages) {
-    const absolute = resolve(root, page.path);
-    if (!(await exists(absolute))) continue;
-    const block = buildRelatedBlock(frames, page.language);
-    if (block === "") continue;
-    const article = await readFile(absolute, "utf8");
-    await writeFile(absolute, appendRelatedBlock(article, block), "utf8");
-    written += 1;
-  }
-  return written;
-};
-
 /** Compose the trend into every published topic's current page (site-wide
  * command; run BEFORE translation). */
 export const composeAllCurrentArticles = async (): Promise<number> => {
   let written = 0;
   for (const topic of publishedResearchTopics) {
     if (await composeTopicCurrentArticle(topic.id)) written += 1;
-  }
-  return written;
-};
-
-/** Append past-survey links to every published topic's EN and JP current pages
- * (site-wide command; run AFTER translation). */
-export const appendAllRelated = async (): Promise<number> => {
-  let written = 0;
-  for (const topic of publishedResearchTopics) {
-    written += await appendRelatedToTopicPages(topic.id);
   }
   return written;
 };

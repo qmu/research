@@ -304,9 +304,3 @@ Probe spend of this benchmark stage: $0.0280 (count endpoints are unbilled; the 
 The complete run record is committed as [`token-metering-comparison.real.data.json`](./token-metering-comparison.real.data.json): per-sample counts, fitted calibrations, per-class bands, edge-probe readings, and spend.
 
 Generated: 2026-07-17T03:02:34.699Z
-
-**過去の調査 / Past surveys in this series**
-
-Earlier dated surveys of this topic, newest first — each a complete article for its run.
-
-- [2026-07-17T03:02:34.699Z](./history/token-metering/2026-07-17T03-02-34-699Z/token-metering-comparison)

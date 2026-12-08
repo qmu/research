@@ -54,11 +54,14 @@ const config = {
   dev: { allowedHosts: [] },
   // Pipeline side files that sit in the content directories but are not pages.
   srcExclude: [
-    "/**/README",
-    "/**/*.insights",
-    "/**/*.real",
-    "/**/*.fixture",
-    "/**/design-validation-review",
+    // Dated survey frames stay in the repository as the data the trend charts
+    // read; they are not site pages.
+    "/history/**",
+    // Routes carry a trailing slash, and `*` stops at `/`.
+    "**/README/",
+    "/*.insights/",
+    "/*.real/",
+    "/*.fixture/",
     "/trend-recency-history/**",
   ],
   // The qmu sites joined by columns (mirrors plgg's sites.ts): a link to one

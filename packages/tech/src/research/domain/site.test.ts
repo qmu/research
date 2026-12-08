@@ -2,26 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   findInternalResearchSource,
   findPublishedResearchTopic,
-  englishFramePublishPlan,
-  framePublishPlan,
-  historyOverview,
   historyPathFor,
   internalResearchSources,
   japaneseResearchItems,
   publishedResearchTopics,
-  publishSlugs,
-  publishPlan,
-  QMU_RESEARCH_GROUP_LABEL,
-  renderJapaneseHistoryIndex,
   renderJapaneseIndex,
-  renderQmuTicketPayload,
-  renderSourceHistoryIndex,
   renderSourceIndex,
   docsRewriteTarget,
   docsRoute,
-  localeRelativeRoute,
   reportFrameSources,
-  retiredQmuSlugs,
   researchSiteTopics,
   sourceResearchItems,
   type ResearchSiteTopic,
@@ -37,83 +26,11 @@ describe("research site metadata", () => {
     expect(sourceResearchItems().map((item) => item.link)).toEqual([
       "/en/",
       ...publishedResearchTopics.map((topic) => `/en/${topic.artifactBase}`),
-      historyOverview.source.link,
     ]);
     expect(japaneseResearchItems().map((item) => item.link)).toEqual([
       "/ja/",
       ...publishedResearchTopics.map((topic) => `/ja/${topic.artifactBase}`),
-      historyOverview.japanese.link,
     ]);
-    expect(historyOverview.source.link).toBe("/en/history");
-    expect(historyOverview.japanese.link).toBe("/ja/history");
-  });
-
-  it("publishes Japanese report slugs in sidebar order", () => {
-    expect(publishSlugs()).toEqual(
-      publishedResearchTopics.map((topic) =>
-        topic.japanese.docsPath.replace(/^docs\/(.+)\.md$/, "$1"),
-      ),
-    );
-    expect(publishPlan()).toEqual(
-      publishedResearchTopics.map((topic) => ({
-        sourceSlug: topic.japanese.docsPath.replace(/^docs\/(.+)\.md$/, "$1"),
-        destinationSlug: topic.qmuSlug,
-      })),
-    );
-  });
-
-  it("publishes every dated survey's Japanese article under a mirrored path (D1)", () => {
-    const frames = [
-      {
-        topicId: "speed",
-        generatedAt: "2026-06-01T00:00:00.000Z",
-        sourcePath:
-          "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
-        japanesePath:
-          "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
-      },
-      {
-        // A frame without a Japanese article is not copied.
-        topicId: "ocr",
-        generatedAt: "2026-06-02T00:00:00.000Z",
-        sourcePath:
-          "docs/research-reports/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison.md",
-      },
-    ];
-    expect(framePublishPlan(frames)).toEqual([
-      {
-        sourceSlug:
-          "llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
-        destinationSlug:
-          "history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
-      },
-    ]);
-    // The Japanese frame mirrors to the Japanese section; the English frames
-    // (both have a sourcePath) mirror to the English section.
-    expect(englishFramePublishPlan(frames)).toEqual([
-      {
-        sourceSlug:
-          "research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
-        destinationSlug:
-          "history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison",
-      },
-      {
-        sourceSlug:
-          "research-reports/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison",
-        destinationSlug: "history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison",
-      },
-    ]);
-    // The mirrored destinations equal the relative link targets the current
-    // articles use, so the links resolve in both language sections.
-    const payload = renderQmuTicketPayload(frames);
-    expect(payload).toContain("Past-survey articles (1 Japanese)");
-    expect(payload).toContain("Past-survey articles (2 English)");
-    expect(payload).toContain(
-      "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md -> docs/llm-foundation-research/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
-    );
-    expect(payload).toContain(
-      "docs/research-reports/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison.md -> docs/en/llm-foundation-research/history/ocr/2026-06-02T00-00-00-000Z/ocr-comparison.md",
-    );
   });
 
   it("keeps the combined LLM comparison runnable but internal to publishing", () => {
@@ -149,17 +66,6 @@ describe("research site metadata", () => {
     );
     expect(renderSourceIndex()).not.toContain("LLM model comparison");
     expect(renderJapaneseIndex()).not.toContain("LLMモデル比較");
-    expect(renderQmuTicketPayload()).not.toContain("llm-model-comparison");
-    expect(
-      renderSourceHistoryIndex([
-        {
-          topicId: "llm-model-comparison",
-          generatedAt: "2026-07-09T10:05:17.123Z",
-          sourcePath:
-            "docs/research-reports/history/llm-model-comparison/2026-07-09T10-05-17-123Z/llm-model-comparison.md",
-        },
-      ]),
-    ).not.toContain("llm-model-comparison");
   });
 
   it("derives stable dated history paths for report frames", () => {
@@ -215,23 +121,6 @@ describe("research site metadata", () => {
     expect(new Set(routes).size).toBe(routes.length);
   });
 
-  it("writes in-article links relative to the article's own language section", () => {
-    // A current article is copied verbatim to qmu-co-jp, where the language
-    // sections sit at other paths, so its own links must carry no `/en` or
-    // `/ja` prefix — and the Japanese frame must be named like its English
-    // counterpart, which is what the mirrored route requires.
-    expect(
-      localeRelativeRoute(
-        "docs/llm-foundation/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
-      ),
-    ).toBe("./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison");
-    expect(
-      localeRelativeRoute(
-        "docs/research-reports/history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison.md",
-      ),
-    ).toBe("./history/speed/2026-06-01T00-00-00-000Z/llm-speed-comparison");
-  });
-
   it("renders both indexes from the shared topic list", () => {
     const source = renderSourceIndex();
     const japanese = renderJapaneseIndex();
@@ -242,80 +131,11 @@ describe("research site metadata", () => {
     // Each locale is its own plggpress build: links stay inside the locale and
     // carry no `/en` or `/ja` prefix (the base adds it). The header's
     // language switcher moves between the two.
-    expect(source).toContain("[History](/history)");
-    expect(japanese).toContain("[History](/history)");
+    // Dated frames are not site pages, so neither index links a History page.
+    expect(source).not.toContain("[History]");
+    expect(japanese).not.toContain("[History]");
     expect(source).not.toContain("](/ja/");
     expect(japanese).not.toContain("](/en/");
-  });
-
-  it("renders history indexes from dated report frames", () => {
-    const [topic] = researchSiteTopics;
-    if (topic === undefined) throw new Error("missing topic fixture");
-    const generatedAt = "2026-07-09T10:05:17.123Z";
-    const source = renderSourceHistoryIndex([
-      {
-        topicId: topic.id,
-        generatedAt,
-        sourcePath: historyPathFor(topic, generatedAt, "source"),
-        japanesePath: historyPathFor(topic, generatedAt, "japanese"),
-        dataPath: historyPathFor(topic, generatedAt, "data"),
-      },
-    ]);
-    const japanese = renderJapaneseHistoryIndex([
-      {
-        topicId: topic.id,
-        generatedAt,
-        sourcePath: historyPathFor(topic, generatedAt, "source"),
-        japanesePath: historyPathFor(topic, generatedAt, "japanese"),
-        dataPath: historyPathFor(topic, generatedAt, "data"),
-      },
-    ]);
-
-    expect(source).toContain(`# History`);
-    expect(source).toContain(topic.source.text);
-    // Each index links only its own locale's artifacts.
-    expect(source).toContain(
-      "[Report](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
-    );
-    expect(source).toContain(
-      "[data.json](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models.data.json)",
-    );
-    expect(source).not.toContain("/ja/");
-    expect(japanese).toContain(`# History`);
-    expect(japanese).toContain(topic.japanese.text);
-    expect(japanese).toContain(
-      "[記事](/history/foundation-models/2026-07-09T10-05-17-123Z/foundation-models)",
-    );
-    expect(japanese).not.toContain("/en/");
-  });
-
-  it("renders a qmu handoff payload with ordered destination slugs", () => {
-    const payload = renderQmuTicketPayload();
-    expect(payload).toContain("Reflect LLMs Research reports");
-    expect(QMU_RESEARCH_GROUP_LABEL).toBe("LLM基礎検証について");
-    expect(payload).toContain(`「${QMU_RESEARCH_GROUP_LABEL}」`);
-    for (const [index, topic] of researchSiteTopics.entries()) {
-      expect(payload).toContain(
-        `${index + 1}. ${topic.source.docsPath} -> docs/en/llm-foundation-research/${topic.qmuSlug}.md (title: ${topic.source.text})`,
-      );
-      expect(payload).toContain(
-        `${index + 1}. ${topic.japanese.docsPath} -> docs/llm-foundation-research/${topic.qmuSlug}.md (title: ${topic.japanese.text})`,
-      );
-    }
-  });
-
-  it("instructs qmu-co-jp to delete retired published copies", () => {
-    expect(retiredQmuSlugs).toContain("llm-benchmark");
-    expect(findPublishedResearchTopic("llm-benchmark")).toBeUndefined();
-    expect(findInternalResearchSource("llm-benchmark")?.npmScript).toBe(
-      "npm run benchmark",
-    );
-    const payload = renderQmuTicketPayload();
-    expect(payload).toContain("Delete the following retired copies");
-    for (const slug of retiredQmuSlugs) {
-      expect(payload).toContain(`- docs/llm-foundation-research/${slug}.md`);
-      expect(payload).toContain(`- docs/en/llm-foundation-research/${slug}.md`);
-    }
   });
 
   it("documents a runnable command for every published topic", () => {

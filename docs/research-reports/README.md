@@ -5,6 +5,5 @@ Finished research result pages, one Markdown file per research
 and an objective, verifiable write-up that documents the exact commands,
 credentials, and expected cost to reproduce the research.
 
-These pages are built by the plggpress site (`docs/site.config.ts`) and the Japanese
-articles in `docs/llm-foundation/` are published to the corporate
-site's `/research` section by `scripts/publish-research.sh`.
+These pages, and the Japanese articles in `docs/llm-foundation/`, are built by the
+plggpress site (`docs/site.config.ts`).
