@@ -29,6 +29,14 @@ for (const locale of ["en", "ja"]) {
 cpSync("public", out, { recursive: true });
 const production = process.env.SITE_TARGET === "production";
 writeFileSync(join(out, "robots.txt"), `User-agent: *\n${production ? "Allow" : "Disallow"}: /\n`);
+// plggpress writes its _headers inside each locale, where the assets runtime
+// does not read them; serve them from the root. Staging also sends
+// X-Robots-Tag on every response: Cloudflare may answer /robots.txt with its
+// managed file instead of the one written above, so the header is what keeps
+// staging out of search results.
+const localeHeaders = join(out, "ja", "_headers");
+const headers = existsSync(localeHeaders) ? readFileSync(localeHeaders, "utf8").trimEnd() : "/*";
+writeFileSync(join(out, "_headers"), production ? `${headers}\n` : `${headers}\n  X-Robots-Tag: noindex, nofollow\n`);
 // The root page is only a redirect, so it stays out of the index either way;
 // in production crawlers may still follow it into the locales.
 if (production) {
