@@ -175,5 +175,6 @@ Consumer Terms Section 3:
 
 - 利用者本人が、自分の環境で、自分のサブスクでサインインした改変していない `claude -p` を別のエージェントから呼ぶことは、上の例外の範囲と読める。ただし、この形を名指しした許可は **明記なし**。
 - 第三者が自分のサービスに組み込み、利用者のサブスク認証情報で呼ぶことは禁止されている。
-- Anthropic が他社エージェント向けに Claude Code を呼ぶ公式プラグインを配布しているかどうかは、本調査では確認していない（要確認）。
+- 他社エージェント（Codex、Antigravity、Gemini CLI など）から Claude Code を呼ぶための Anthropic 公式プラグインは、確認した範囲では見つからなかった。[anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) の README は "This repository only hosts Anthropic's own plugins" とし、外部連携はチャネル用（Discord、Telegram など）に限られる。github.com/anthropics の公開リポジトリは一部（120 件中 10 件）しか見ていない。
+- 公式に近い手段は [`claude mcp serve`](https://code.claude.com/docs/en/mcp) である。"You can use Claude Code itself as an MCP server that other applications can connect to" とある一方、"This MCP server only exposes Claude Code's tools to your MCP client" とされ、公開されるのはツール群でエージェント全体ではない。ドキュメントの接続例は Claude Desktop だけで、ツール呼び出しごとの確認は接続側のクライアントが実装する。
 - 二次情報によると、2026-05 に「6/15 から `claude -p` を別の利用枠に分ける」変更が発表され、その後停止された。一次情報では未確認（要確認）。
