@@ -1,0 +1,21 @@
+// Cloudflare Worker that serves the production research site.
+//
+// See the Deploy section of CLAUDE.md. Unlike staging, production is not
+// deployed on merge: `make deploy-production` is run when a developer decides
+// to release, because this build is indexable and drafts on `main` must not
+// reach search engines unasked.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker that already owned research.qmu.co.jp when the site was built
+  // from qmu-co-jp; this repository took it over in 2026-12.
+  "name": "qmu-research-site",
+  "compatibility_date": "2026-08-18",
+  "send_metrics": false,
+  "routes": [{ "pattern": "research.qmu.co.jp", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

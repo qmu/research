@@ -1,5 +1,6 @@
 # Stories
 
+* [work-20261208-235822.md](work-20261208-235822.md) - Take over research.qmu.co.jp as the production site, deployed by hand with `make deploy-production`, and redirect the old root-level URLs.
 * [work-20261208-213000.md](work-20261208-213000.md) - Retire the dated history pages and the qmu-co-jp export from the research site, and fix srcExclude so the English insights drafts are no longer served.
 * [work-20261208-200000.md](work-20261208-200000.md) - Rebuild the research site on plggpress like the other qmu documentation sites, retiring the VitePress rewrite layer, cross-locale links, the Vue widget, and the a11y step that stood in the way.
 * [work-20261208-190000.md](work-20261208-190000.md) - Record in the agent CLI terms survey that no Anthropic-official plugin for calling Claude Code from other vendors' agents was found, and that `claude mcp serve` exposes only Claude Code's tools over MCP.

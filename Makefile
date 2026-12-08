@@ -36,7 +36,7 @@ if [ "$$rc" -ne 0 ]; then echo "make: $(1) FAILED in:$$failed" >&2; fi; \
 exit $$rc
 endef
 
-.PHONY: help install install-docs build test lint format docs deploy-docs drift gate ledger lockfiles
+.PHONY: help install install-docs build test lint format docs deploy-docs deploy-production drift gate ledger lockfiles
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -88,6 +88,11 @@ deploy-docs: ## Build the preview site and deploy it to the Cloudflare Worker
 	fi
 	@echo "==> build docs"; (cd $(DOCS_DIR) && npm run build)
 	@echo "==> deploy docs"; (cd $(DOCS_DIR) && npm run deploy)
+
+deploy-production: ## Build the indexable site and deploy it to research.qmu.co.jp
+	@[ -n "$$CLOUDFLARE_ACCOUNT_ID" ] || { echo "make: deploy-production needs CLOUDFLARE_ACCOUNT_ID (the qmu account)" >&2; exit 1; }
+	@echo "==> build docs (production)"; (cd $(DOCS_DIR) && SITE_TARGET=production npm run build)
+	@echo "==> deploy docs (production)"; (cd $(DOCS_DIR) && npm run deploy:production)
 
 drift: ## Regenerate every keyless fixture and fail on drift from committed artifacts
 	@bash scripts/check-fixture-drift.sh
