@@ -78,8 +78,8 @@ answered is this build rather than a placeholder:
 ```
 $ curl -fsS -o /dev/null -w '%{http_code}\n' https://staging-research.qmu.co.jp/
 200
-$ curl -fsS https://staging-research.qmu.co.jp/en/ | grep -o '<meta name="robots"[^>]*>'
-<meta name="robots" content="noindex, nofollow">
+$ curl -fsSI https://staging-research.qmu.co.jp/en/ | grep -i x-robots-tag
+x-robots-tag: noindex, nofollow
 ```
 
 **Probe the meta tag on `/en/`, not on `/`.** Since the site became

@@ -186,10 +186,12 @@ build hosted.
   `github.com/qmu/research` at the same commit; an access gate would add no
   confidentiality. **If this repository is ever made private, that reasoning
   expires and the access rule must be decided again before the next deploy.**
-- **Not indexable** — `docs/build.mjs` writes `robots.txt` with `Disallow: /`,
-  and the root redirect page carries a `noindex, nofollow` meta tag. Search
-  visibility, not access, is the real risk here: drafts on `main` must not be
-  indexed as finished articles.
+- **Not indexable** — every response carries `X-Robots-Tag: noindex, nofollow`
+  (the root `_headers` that `docs/build.mjs` writes for non-production builds).
+  `robots.txt` says `Disallow: /` too, but Cloudflare may serve its managed
+  robots.txt instead, so the header is the guard. Search visibility, not
+  access, is the real risk here: drafts on `main` must not be indexed as
+  finished articles.
 - **Deploy** — `make deploy-docs` builds the site and deploys it to the
   `research-docs-staging` Worker. The whole path lives in the Makefile and
   `docs/wrangler.jsonc`; nothing invokes wrangler flags from a workflow file
