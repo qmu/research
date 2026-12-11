@@ -43,3 +43,11 @@ if (production) {
   const root = join(out, "index.html");
   writeFileSync(root, readFileSync(root, "utf8").replace('content="noindex, nofollow"', 'content="noindex, follow"'));
 }
+
+// The public MCP server's rows (worker/mcp.ts bundles them; /mcp alone runs
+// the Worker). Both locales: ja from llm-foundation, en from research-reports.
+execFileSync(
+  "npx",
+  ["plgg-cms", "mcp-rows", "worker/mcp-rows.json", "ja=llm-foundation,en=research-reports", out, "https://research.qmu.co.jp", "0"],
+  { stdio: "inherit" },
+);

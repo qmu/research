@@ -40,3 +40,6 @@ docs/llm-foundation/_generated/
 
 # BEIR/SciFact corpus cache (fetched, CC BY-NC — never committed; see scripts/fetch-scifact.sh)
 packages/tech/.cache/
+
+# The MCP rows the build writes for the docs Worker.
+docs/worker/mcp-rows.json
