@@ -13,8 +13,14 @@
   "send_metrics": false,
   "routes": [{ "pattern": "research.qmu.co.jp", "custom_domain": true }],
   "workers_dev": false,
+  // /mcp alone runs the Worker (worker/mcp.ts): the public, read-only MCP
+  // server over the rows the build wrote; every page stays a static asset.
+  "main": "./worker/mcp.ts",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mcp"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
