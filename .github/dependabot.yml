@@ -39,6 +39,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # plggpress carries plggmatic, the site's whole look: its own group
+      # (any update type) so a style release is one PR, never held back
+      # behind the routine batch or split off as a 0.x "major".
+      plgg-family:
+        patterns: ["plgg*"]
       docs-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
