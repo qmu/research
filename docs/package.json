@@ -21,7 +21,7 @@
     "plggpress": "^0.2.28"
   },
   "devDependencies": {
-    "plgg-cms": "^0.1.6",
+    "plgg-cms": "^0.1.7",
     "wrangler": "^4.123.0"
   }
 }
