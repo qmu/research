@@ -1,0 +1,11 @@
+{
+  "id": "github-copilot-enterprise",
+  "provider": "GitHub",
+  "name": "Copilot Enterprise",
+  "monthlyPriceMinor": 3900,
+  "currency": "USD",
+  "billingUnit": "per-seat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
+}
