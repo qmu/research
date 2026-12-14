@@ -18,7 +18,7 @@
     "deploy:production": "wrangler deploy --config wrangler.production.jsonc"
   },
   "dependencies": {
-    "plggpress": "^0.2.24"
+    "plggpress": "^0.2.25"
   },
   "devDependencies": {
     "plgg-cms": "^0.1.4",
