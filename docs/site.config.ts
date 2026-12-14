@@ -41,6 +41,7 @@ const config = {
     ? "Public, reproducible foundational research for qmu.co.jp."
     : "qmu.co.jp の公開・再現可能な基礎検証。",
   copyright: "qmu co.,Inc.",
+  footerLink: { text: "qmu.co.jp", link: "https://qmu.co.jp/" },
   base: english ? "/en/" : "/ja/",
   nav: [],
   sidebar: [
