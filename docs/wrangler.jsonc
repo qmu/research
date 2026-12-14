@@ -26,7 +26,7 @@
     // Written by `npm run build` (plggpress, build.mjs); untracked, see .gitignore.
     "directory": "dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/mcp"],
+    "run_worker_first": ["/mcp", "/*.pane.json"],
     // The site sets `cleanUrls: true`, so pages are linked without `.html`
     // while the build emits `<page>.html`. The assets runtime resolves that
     // itself — VitePress's own `preview` server is not proof of this, so the
