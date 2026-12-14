@@ -1,0 +1,11 @@
+{
+  "id": "anthropic-claude-pro",
+  "provider": "Anthropic",
+  "name": "Claude Pro",
+  "monthlyPriceMinor": 2000,
+  "currency": "USD",
+  "billingUnit": "flat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://claude.com/pricing"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "anthropic-team-premium",
+  "provider": "Anthropic",
+  "name": "Claude Team premium seat",
+  "monthlyPriceMinor": 12500,
+  "currency": "USD",
+  "billingUnit": "per-seat",
+  "seats": 2,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://claude.com/pricing"
+}

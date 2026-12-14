@@ -1,0 +1,11 @@
+{
+  "id": "anthropic-claude-ultra",
+  "provider": "Anthropic",
+  "name": "Claude Ultra",
+  "monthlyPriceMinor": 20000,
+  "currency": "USD",
+  "billingUnit": "flat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://claude.com/pricing"
+}

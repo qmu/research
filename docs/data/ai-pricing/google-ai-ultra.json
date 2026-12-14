@@ -1,0 +1,11 @@
+{
+  "id": "google-ai-ultra",
+  "provider": "Google",
+  "name": "Google AI Ultra (lowest tier)",
+  "monthlyPriceMinor": 9999,
+  "currency": "USD",
+  "billingUnit": "flat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://one.google.com/intl/en/about/google-ai-plans/"
+}

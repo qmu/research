@@ -1,0 +1,11 @@
+{
+  "id": "github-copilot-pro",
+  "provider": "GitHub",
+  "name": "Copilot Pro",
+  "monthlyPriceMinor": 1000,
+  "currency": "USD",
+  "billingUnit": "flat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://github.com/features/copilot/plans"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "openai-chatgpt-plus",
+  "provider": "OpenAI",
+  "name": "ChatGPT Plus",
+  "monthlyPriceMinor": 2000,
+  "currency": "USD",
+  "billingUnit": "flat",
+  "seats": 1,
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+}
