@@ -28,7 +28,26 @@ for (const locale of ["en", "ja"]) {
 
 cpSync("public", out, { recursive: true });
 const production = process.env.SITE_TARGET === "production";
-writeFileSync(join(out, "robots.txt"), `User-agent: *\n${production ? "Allow" : "Disallow"}: /\n`);
+const origin = "https://research.qmu.co.jp";
+writeFileSync(
+  join(out, "robots.txt"),
+  production
+    ? `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`
+    : "User-agent: *\nDisallow: /\n",
+);
+// Each locale build lists its own pages in <locale>/sitemap-pages.xml; the
+// root has no plggpress build of its own, so the index over both is written
+// here, in production only.
+if (production)
+  writeFileSync(
+    join(out, "sitemap.xml"),
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      ["ja", "en"]
+        .map((locale) => `<sitemap><loc>${origin}/${locale}/sitemap-pages.xml</loc></sitemap>\n`)
+        .join("") +
+      "</sitemapindex>\n",
+  );
 // plggpress writes its _headers inside each locale, where the assets runtime
 // does not read them; serve them from the root. Staging also sends
 // X-Robots-Tag on every response: Cloudflare may answer /robots.txt with its

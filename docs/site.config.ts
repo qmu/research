@@ -68,6 +68,9 @@ const config = {
   // The qmu sites joined by columns (mirrors plgg's sites.ts): a link to one
   // of them opens beside this page.
   ...joined("https://research.qmu.co.jp"),
+  // The public origin: canonical links are absolute, and each locale build
+  // writes its sitemap-pages.xml (build.mjs indexes them in production).
+  url: "https://research.qmu.co.jp",
   // AI subscription list prices as master data, published by the
   // Japanese edition only: /ja/api/data/ai-pricing.json
   ...(english
